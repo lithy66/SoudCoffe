@@ -34,13 +34,16 @@
                                 <option value="{{$warehouse->id}}" @selected(old('warehouse_id', $po?->warehouse_id) == $warehouse->id)>{{$warehouse->name}}</option>
                             @endforeach
                         </select>
-                        @error('warehouse_id') <span class="alert text-danger">{{$message}}</span> @enderror
+                        @error('warehouse_id')
+                        <span class="alert text-danger">{{$message}}</span>
+                        @enderror
                     </div>
                     <div class="col-md-4">
                         <label>{{__('admin/body.currency')}}</label>
-                        <input type="text" name="currency" maxlength="5" class="form-control"
-                               value="{{old('currency', $po?->currency ?? 'EGP')}}">
-                        @error('currency') <span class="alert text-danger">{{$message}}</span> @enderror
+                        <input type="text" name="currency" class="form-control" value="{{old('currency', $po?->currency ?? 'EGP')}}">
+                        @error('currency')
+                        <span class="alert text-danger">{{$message}}</span>
+                        @enderror
                     </div>
                 </div>
 

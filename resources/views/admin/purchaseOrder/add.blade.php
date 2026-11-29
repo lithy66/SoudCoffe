@@ -4,7 +4,7 @@
 @endsection
 
 @section('page-header')
-    @include('admin.include.messages_alert')
+{{--    @include('admin.include.messages_alert')--}}
     <!-- breadcrumb -->
     <div class="breadcrumb-header justify-content-between">
         <div class="my-auto">
@@ -18,7 +18,7 @@
 @section('content')
 
     <!-- row -->
-    <form action="{{route('admin.purchaseOrder.store')}}" method="post" autocomplete="off">
+    <form action="{{route('admin.purchaseOrder.store')}}" method="post" autocomplete="off" novalidate>
         @csrf
         @include('admin.purchaseOrder._form')
     </form>

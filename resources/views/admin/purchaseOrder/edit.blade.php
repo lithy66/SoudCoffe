@@ -18,7 +18,7 @@
 @section('content')
 
     <!-- row -->
-    <form action="{{route('admin.purchaseOrder.update')}}" method="post" autocomplete="off">
+    <form action="{{route('admin.purchaseOrder.update')}}" method="post" autocomplete="off" novalidate>
         @csrf
         <input type="hidden" name="id" value="{{$purchaseOrder->id}}">
         @include('admin.purchaseOrder._form')
