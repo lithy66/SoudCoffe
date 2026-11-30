@@ -64,15 +64,6 @@
 
                 {{-- البنود --}}
                 <h5 class="mt-4">{{__('admin/body.items')}}</h5>
-
-                @if($errors->has('items') || collect($errors->keys())->contains(fn ($k) => str_starts_with($k, 'items.')))
-                    <div class="alert alert-danger">
-                        @foreach(collect($errors->getMessages())->filter(fn ($m, $k) => str_starts_with($k, 'items'))->flatten() as $message)
-                            <div>{{$message}}</div>
-                        @endforeach
-                    </div>
-                @endif
-
                 <div class="table-responsive">
                     <table class="table table-bordered" id="items-table">
                         <thead>
@@ -88,6 +79,9 @@
                         <tbody id="items-body"></tbody>
                     </table>
                 </div>
+                @error('items')
+                <div class="text-danger mb-2">{{$message}}</div>
+                @enderror
                 <button type="button" class="btn btn-outline-primary btn-sm" id="add-item">
                     + {{__('general.add').' '.__('admin/body.item')}}
                 </button>
@@ -104,10 +98,15 @@
                                             data-unit="{{$material->unit?->name}}">{{$material->code ? $material->code.' - ' : ''}}{{$material->name}}</option>
                                 @endforeach
                             </select>
+                            <div class="text-danger small item-error" data-field="material_id"></div>
                         </td>
                         <td class="item-unit align-middle"></td>
-                        <td><input type="number" step="0.001" min="0.001" name="items[__IDX__][ordered_quantity]" class="form-control item-qty" required></td>
-                        <td><input type="number" step="0.0001" min="0" name="items[__IDX__][unit_cost]" class="form-control item-cost" required></td>
+                        <td><input type="number" step="0.001" min="0.001" name="items[__IDX__][ordered_quantity]" class="form-control item-qty" required>
+                            <div class="text-danger small item-error" data-field="ordered_quantity"></div>
+                        </td>
+                        <td><input type="number" step="0.0001" min="0" name="items[__IDX__][unit_cost]" class="form-control item-cost" required>
+                            <div class="text-danger small item-error" data-field="unit_cost"></div>
+                        </td>
                         <td class="item-total align-middle">0.00</td>
                         <td class="text-center align-middle">
                             <button type="button" class="btn btn-sm btn-danger remove-item" title="{{__('general.delete')}}">&times;</button>

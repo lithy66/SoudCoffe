@@ -1,7 +1,20 @@
+@php
+    // أخطاء البنود: items.3.unit_cost => [3 => ['unit_cost' => 'الرسالة']]
+    $rowErrors = [];
+    foreach ($errors->getMessages() as $errKey => $errMsgs) {
+        if (preg_match('/^items\.(\d+)\.(\w+)$/', $errKey, $m)) {
+            $rowErrors[$m[1]][$m[2]] = $errMsgs[0];
+        }
+    }
+@endphp
 <script>
     $(function () {
         var rows = @json($rows);
-        var counter = 0;
+        var rowErrors = @json((object) $rowErrors);
+        // رقم البند التالي بعد أكبر رقم راجع من old() عشان مايتكررش
+        var counter = rows.reduce(function (max, r) {
+            return r.key !== undefined ? Math.max(max, parseInt(r.key, 10) + 1) : max;
+        }, 0);
         var $body = $('#items-body');
         var template = document.getElementById('row-template').innerHTML;
 
@@ -31,7 +44,12 @@
 
         function addRow(data) {
             data = data || {};
-            var $row = $(template.replace(/__IDX__/g, counter++));
+            var idx = data.key !== undefined ? data.key : counter++;
+            var $row = $(template.replace(/__IDX__/g, idx));
+            var errs = rowErrors[idx] || {};
+            $row.find('.item-error').each(function () {
+                $(this).text(errs[$(this).data('field')] || '');
+            });
             if (data.material_id) {
                 $row.find('.item-material').val(data.material_id);
                 $row.find('.item-unit').text($row.find('.item-material option:selected').data('unit') || '');
