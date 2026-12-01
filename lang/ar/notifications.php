@@ -12,4 +12,7 @@ return [
     'empty'        => 'لا توجد إشعارات',
     'notifications' => 'الإشعارات',
     'new' => 'إشعار جديد',
+
+    'purchase-order-created-title' => 'أمر شراء جديد بانتظار الاعتماد',
+    'purchase-order-created-body'  => 'أنشأ :creator أمر الشراء :po_number',
 ];

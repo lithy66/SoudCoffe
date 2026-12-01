@@ -15,6 +15,10 @@
     margin-inline-start: 2px;
 }
 
+.notif-text-start-auto {
+    margin-inline-start: auto;
+}
+
 .notif-text-start-10px {
     margin-inline-start: 10px;
 }

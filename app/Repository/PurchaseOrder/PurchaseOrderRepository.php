@@ -4,6 +4,7 @@
 namespace App\Repository\PurchaseOrder;
 
 
+use App\Events\PurchaseOrderCreated;
 use App\Interfaces\PurchaseOrder\PurchaseOrderRepositoryInterface;
 use App\Models\Admin;
 use App\Models\Material;
@@ -40,7 +41,9 @@ class PurchaseOrderRepository implements PurchaseOrderRepositoryInterface
 
     public function store($request)
     {
-        DB::transaction(function () use ($request) {
+
+
+        $purchaseOrder = DB::transaction(function () use ($request) {
             $purchaseOrder = PurchaseOrder::create(array_merge($this->headerData($request), [
                 'po_number'  => PurchaseOrder::generateNumber(),
                 'status'     => PurchaseOrder::STATUS_DRAFT,
@@ -53,7 +56,10 @@ class PurchaseOrderRepository implements PurchaseOrderRepositoryInterface
                 (float) $request->input('tax_percent', 0),
                 (float) $request->input('discount_percent', 0)
             );
+            return $purchaseOrder;
         });
+
+        PurchaseOrderCreated::dispatch($purchaseOrder);
 
         return redirect()->route('admin.purchaseOrder')->with('success', __('general.add-s'));
     }

@@ -164,7 +164,7 @@
                                         <div class="d-flex">
                                             <h6 class="dropdown-title mb-1 tx-15 text-white font-weight-semibold">{{ __('notifications.panel-title') }}</h6>
                                             @if($unreadNotificationsCount > 0)
-                                                <form action="{{ route('admin.account.notifications.mark-all-read') }}" method="POST" class="mr-auto">
+                                                <form action="{{ route('admin.account.notifications.mark-all-read') }}" method="POST" class="notif-text-start-auto">
                                                     @csrf
                                                     <button type="submit" class="badge badge-pill badge-warning my-auto float-left border-0">
                                                         {{ __('notifications.mark-all-read') }}
@@ -176,7 +176,7 @@
                                             {{ __('notifications.unread-count', ['count' => $unreadNotificationsCount]) }}
                                         </p>
 									</div>
-                                    <div class="main-notification-list Notification-scroll">
+                                    <div class="main-notification-list" style="max-height: 320px; overflow-y: auto; overflow-x: hidden;">
                                         @forelse($headerNotifications as $notification)
                                             @php
                                                 $typeConfig = config('notification_types.' . ($notification->data['type'] ?? 'default'), config('notification_types.default'));

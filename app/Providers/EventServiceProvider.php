@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use App\Events\AdminRoleAssigned;
+use App\Events\PurchaseOrderCreated;
 use App\Events\RolePermissionsUpdated;
+use App\Listeners\SendPurchaseOrderCreatedNotification;
 use App\Listeners\SendRoleAssignedNotification;
 use App\Listeners\SendRolePermissionsUpdatedNotification;
 use Illuminate\Auth\Events\Registered;
@@ -28,6 +30,10 @@ class EventServiceProvider extends ServiceProvider
 
         RolePermissionsUpdated::class => [
             SendRolePermissionsUpdatedNotification::class,
+        ],
+
+        PurchaseOrderCreated::class => [
+          SendPurchaseOrderCreatedNotification::class,
         ],
     ];
 

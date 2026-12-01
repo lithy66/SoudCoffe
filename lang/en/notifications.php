@@ -13,4 +13,7 @@ return [
     'empty'        => 'No notifications',
     'notifications' => 'Notifications',
     'new' => 'New Notification',
+
+    'purchase-order-created-title' => 'New purchase order awaiting approval',
+    'purchase-order-created-body'  => ':creator created purchase order :po_number',
 ];

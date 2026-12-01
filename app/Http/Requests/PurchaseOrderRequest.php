@@ -33,7 +33,6 @@ class PurchaseOrderRequest extends FormRequest
         $data = [
             'supplier_id'    => 'required|numeric',
             'warehouse_id'      => 'required|numeric',
-//            'order_date'     => 'required|date|after_or_equal:today',
             'expected_date'  => 'nullable|date|after_or_equal:order_date',
             'currency'       => 'nullable|alpha|max:5',
             'tax_percent'    => 'nullable|numeric|min:0|max:100',
@@ -45,10 +44,6 @@ class PurchaseOrderRequest extends FormRequest
             'items.*.ordered_quantity'            => 'required|numeric|gt:0',
             'items.*.unit_cost'        => 'required|numeric|min:0',
         ];
-
-//        if ($this->routeIs('admin.purchaseOrder.update')) {
-//            $rules['id'] = 'required|exists:purchase_orders,id';
-//        }
 
         return $data;
     }
