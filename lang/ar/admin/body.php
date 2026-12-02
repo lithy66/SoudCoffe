@@ -187,6 +187,33 @@ return [
     'tax_percent' => 'نسبة الضريبه',
     'total&tax' => 'الاجمالى شامل الضريبة',
 
+    'actual_quantity'   => 'الكمية الفعلية',
+    'reserved_quantity' => 'المحجوز',
+    'available_quantity'=> 'المتاح',
+    'average_cost'      => 'متوسط التكلفة',
+    'total_value'       => 'القيمة الإجمالية',
+    'last_received'     => 'آخر استلام',
+
+    'batch_number'       => 'رقم الدفعة',
+    'expiry_date'        => 'تاريخ الانتهاء',
+    'remaining_quantity' => 'المتبقي',
+    'unit_cost'          => 'سعر الوحدة',
+    'expiring_soon'      => 'ينتهي خلال :days يوم',
+
+    'batch_statuses' => [
+        'active'   => 'نشطة',
+        'consumed' => 'مستهلكة',
+        'expired'  => 'منتهية',
+        'returned' => 'مرتجعة',
+    ],
+
+    'levels' => [
+        'out'     => 'نفد',
+        'low'     => 'تحت الحد الأدنى',
+        'reorder' => 'يحتاج إعادة طلب',
+        'ok'      => 'متوفر',
+    ],
+
     'statuses' => [
         'draft'              => 'مسودة',
         'sent'               => 'معتمد',

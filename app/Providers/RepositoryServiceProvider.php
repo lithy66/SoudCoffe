@@ -9,6 +9,8 @@ use App\Interfaces\MaterialC\MaterialCRepositoryInterface;
 use App\Interfaces\MaterialSubCategory\MaterialSubCategoryRepositoryInterface;
 use App\Interfaces\Product\ProductRepositoryInterface;
 use App\Interfaces\PurchaseOrder\PurchaseOrderRepositoryInterface;
+use App\Interfaces\StockBatch\StockBatchInterface;
+use App\Interfaces\StockInventory\StockInventoryInterface;
 use App\Interfaces\Supplier\SupplierRepositoryInterface;
 use App\Interfaces\RoastLevels\RoastLevelsRepositoryInterface;
 use App\Interfaces\Branch\BranchRepositoryInterface;
@@ -22,6 +24,8 @@ use App\Repository\Material\MaterialRepository;
 use App\Repository\MaterialC\MaterialCRepository;
 use App\Repository\MaterialSubCategory\MaterialSubCategoryRepository;
 use App\Repository\Product\ProductRepository;
+use App\Repository\StockBatch\StockBatchRepository;
+use App\Repository\StockInventory\StockInventoryRepository;
 use App\Repository\Supplier\SupplierRepository;
 use App\Repository\RoastLevels\RoastLevelsRepository;
 use App\Repository\Branch\BranchRepository;
@@ -54,6 +58,8 @@ class RepositoryServiceProvider extends ServiceProvider
         $this->app->bind(MaterialRepositoryInterface::class, MaterialRepository::class);
         $this->app->bind(WarehouseRepositoryInterfaces::class, WarehouseRepository::class);
         $this->app->bind(PurchaseOrderRepositoryInterface::class, PurchaseOrderRepository::class);
+        $this->app->bind(StockInventoryInterface::class, StockInventoryRepository::class);
+        $this->app->bind(StockBatchInterface::class, StockBatchRepository::class);
     }
 
     /**

@@ -17,7 +17,7 @@ class PurchaseOrderCreated
 
     /**
      * Create a new event instance.
-     * @param $
+     * @param PurchaseOrder $purchaseOrder
      */
     public function __construct(public PurchaseOrder $purchaseOrder)
     {

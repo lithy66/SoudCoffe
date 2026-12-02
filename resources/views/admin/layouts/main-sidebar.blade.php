@@ -197,6 +197,18 @@
                         </ul>
                     </li>
                     @endhasanyrole
+                    {{--                    ######################################################### Stock ################################################################--}}
+                    @can('view-stock')
+                        <li class="slide">
+                            <a class="side-menu__item" data-toggle="slide" href="{{ url('/' . $page='#') }}"><i class="fa-solid fa-boxes-stacked custom-icon"></i>
+                                <span class="side-menu__label">{{__('admin/body.inve')}}</span><i class="angle fe fe-chevron-down"></i></a>
+                            <ul class="slide-menu">
+                                <li><a class="slide-item" href="{{ route('admin.stock') }}">{{__('admin/body.inve')}}</a></li>
+                                <li><a class="slide-item" href="{{ route('admin.stock.batches') }}">{{__('admin/sidebar.batches')}}</a></li>
+                            </ul>
+                        </li>
+                    @endcan
+
 {{--                    ######################################################### End Storage ################################################################--}}
 					<li class="side-item side-item-category">COMPONENTS</li>
 					<li class="slide">

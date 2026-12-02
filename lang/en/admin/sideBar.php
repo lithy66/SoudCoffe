@@ -68,6 +68,7 @@ return [
     'materialC' => 'Material Category',
     'materialSC' => 'Material Sub Category',
     'branches' => 'Branches',
+    'batches'  => 'Stock Batches',
 
     ################  Hospital  ################
     'specialty' => 'Specialty',

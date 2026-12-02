@@ -8,6 +8,8 @@ use App\Http\Controllers\Admin\MaterialSubCategoryController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\PurchaseOrderController;
 use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\StockBatchController;
+use App\Http\Controllers\Admin\StockInventoryController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\CategoryController;
@@ -213,6 +215,12 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('localeSessionRedire
             Route::post('/status', [BranchController::class, 'updateStatus'])->name('.status');
         });
         /* ############################### End Branch ######################################## */
+        /* ############################### Start Stock Inventory ######################################## */
+        Route::group(['prefix' => 'stock', 'as' => 'stock' ], function (){
+            Route::get('/', [StockInventoryController::class, 'index'])->name('')->middleware('permission:view-stock,admin');
+            Route::get('/batches', [StockBatchController::class, 'index'])->name('.batches')->middleware('permission:view-stock,admin');
+        });
+        /* ############################### End Stock Inventory ######################################## */
         /* ############################### End Storage ######################################## */
 
         /* ############################### Start Role ######################################## */

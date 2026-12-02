@@ -188,6 +188,34 @@ return [
     'tax_percent' => 'Tax Percent',
     'total&tax' => 'Total include Tax',
 
+    'actual_quantity'   => 'Actual Quantity',
+    'reserved_quantity' => 'Reserved',
+    'available_quantity'=> 'Available',
+    'average_cost'      => 'Average Cost',
+    'total_value'       => 'Total Value',
+    'last_received'     => 'Last Received',
+
+    'batches'            => 'Stock Batches',
+    'batch_number'       => 'Batch Number',
+    'expiry_date'        => 'Expiry Date',
+    'remaining_quantity' => 'Remaining',
+    'unit_cost'          => 'Unit Cost',
+    'expiring_soon'      => 'Expires in :days days',
+
+    'batch_statuses' => [
+        'active'   => 'Active',
+        'consumed' => 'Consumed',
+        'expired'  => 'Expired',
+        'returned' => 'Returned',
+    ],
+
+    'levels' => [
+        'out'     => 'Out of Stock',
+        'low'     => 'Below Minimum',
+        'reorder' => 'Needs Reorder',
+        'ok'      => 'In Stock',
+    ],
+
     'statuses' => [
         'draft'              => 'Draft',
         'sent'               => 'Approved',

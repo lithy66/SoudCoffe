@@ -13,16 +13,14 @@ return new class extends Migration
     {
         Schema::create('stock_inventories', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('warehouse_id')->index();
+            $table->foreignId('warehouse_id');
             $table->foreignId('material_id')->index();
-            $table->decimal('total_quantity', 15,2);
-            $table->decimal('actual_quantity', 15,2);
-            $table->decimal('reserved_quantity', 15,2);
-            $table->computed('available_quantity', 'actual_quantity' - 'reserved_quantity');
-            $table->decimal('average_cost', 10,4);
-            $table->decimal('total_cost_value', 15,2);
-            $table->timestamp('last_received_at');
-            $table->timestamp('last_issued_at');
+            $table->decimal('total_quantity', 15,3)->default(0);
+            $table->decimal('actual_quantity', 15,3)->default(0);
+            $table->decimal('reserved_quantity', 15,3)->default(0);
+            $table->decimal('average_cost', 10,4)->default(0);
+            $table->timestamp('last_received_at')->nullable();
+            $table->timestamp('last_issued_at')->nullable();
             $table->timestamps();
 
             $table->unique(['warehouse_id', 'material_id']);
