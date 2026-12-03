@@ -94,6 +94,7 @@ return [
     'receipt-d' => 'Payment Receipt',
     'warehouse' => 'Warehouse',
     'purchase order' => 'Purchase Order',
+    'transactions'       => 'Stock Transactions',
 
     'channels' => 'Channels',
 ];

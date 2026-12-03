@@ -222,6 +222,29 @@ return [
         'cancelled'          => 'ملغي',
     ],
 
+    'transaction_number' => 'رقم الحركة',
+    'type'               => 'نوع الحركة',
+    'all_types'          => 'كل الأنواع',
+    'quantity'           => 'الكمية',
+    'reference'          => 'المرجع',
+    'performed_by'       => 'نفّذها',
+
+    'types' => [
+        'purchase_in'     => 'استلام شراء',
+        'transfer_out'    => 'تحويل صادر',
+        'transfer_in'     => 'تحويل وارد',
+        'adjustment'      => 'تسوية',
+        'return'          => 'مرتجع',
+        'wastage'         => 'هالك',
+        'opening_balance' => 'رصيد افتتاحي',
+    ],
+
+    'reference_types' => [
+        'purchase_order' => 'أمر شراء',
+        'transfer'       => 'تحويل',
+        'adjustment'     => 'تسوية',
+    ],
+
     'approve'         => 'اعتماد الأمر',
     'cancel_order'    => 'إلغاء الأمر',
     'change_status'   => 'تغيير الحالة',

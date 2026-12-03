@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\PurchaseOrderController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\StockBatchController;
 use App\Http\Controllers\Admin\StockInventoryController;
+use App\Http\Controllers\Admin\StockTransactionController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\CategoryController;
@@ -219,6 +220,7 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('localeSessionRedire
         Route::group(['prefix' => 'stock', 'as' => 'stock' ], function (){
             Route::get('/', [StockInventoryController::class, 'index'])->name('')->middleware('permission:view-stock,admin');
             Route::get('/batches', [StockBatchController::class, 'index'])->name('.batches')->middleware('permission:view-stock,admin');
+            Route::get('/transaction', [StockTransactionController::class, 'index'])->name('.transactions')->middleware('permission:view-stock,admin');
         });
         /* ############################### End Stock Inventory ######################################## */
         /* ############################### End Storage ######################################## */
@@ -235,7 +237,6 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('localeSessionRedire
         /* ############################### End Role ######################################## */
         /* ############################### Start Authentication ######################################## */
         /* ############################### Authentication With Login ######################################## */
-        // إدارة المستخدمين: للأدمن بس
         Route::group(['prefix' => 'account', 'as' => 'account.', 'middleware' => ['role:admin,admin']], function () {
             Route::get('/register', [AdminController::class, 'create'])->name('register');
             Route::post('/register', [AdminController::class, 'store'])->name('postRegister');
@@ -243,7 +244,6 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('localeSessionRedire
             Route::post('/delete/{admin}', [AdminController::class, 'destroy'])->name('delete');
             Route::get('/recover/{admin}', [AdminController::class, 'recover'])->name('recover');
         });
-        // الخروج والإشعارات: لأي أدمن مسجّل دخول
         Route::group(['prefix' => 'account', 'as' => 'account.'], function () {
             Route::get('/profile/{admin}', [AdminController::class, 'edit'])->name('profileEdit');
             Route::post('/profile/{admin}', [AdminController::class, 'update'])->name('profileUpdate');

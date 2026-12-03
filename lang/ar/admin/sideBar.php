@@ -92,6 +92,7 @@ return [
     'receipt-d' => 'سند صرف',
     'warehouse' => 'المخزن',
     'purchase order' => 'اوامر الشراء',
+    'transactions'       => 'حركات المخزن',
 
     'materials' => 'الخامات',
     'roastLevels' => 'مادة',

@@ -224,6 +224,29 @@ return [
         'cancelled'          => 'Cancelled',
     ],
 
+    'transaction_number' => 'Transaction No.',
+    'type'               => 'Type',
+    'all_types'          => 'All Types',
+    'quantity'           => 'Quantity',
+    'reference'          => 'Reference',
+    'performed_by'       => 'Performed By',
+
+    'types' => [
+        'purchase_in'     => 'Purchase Receipt',
+        'transfer_out'    => 'Transfer Out',
+        'transfer_in'     => 'Transfer In',
+        'adjustment'      => 'Adjustment',
+        'return'          => 'Return',
+        'wastage'         => 'Wastage',
+        'opening_balance' => 'Opening Balance',
+    ],
+
+    'reference_types' => [
+        'purchase_order' => 'Purchase Order',
+        'transfer'       => 'Transfer',
+        'adjustment'     => 'Adjustment',
+    ],
+
     'approve'         => 'Approve Order',
     'cancel_order'    => 'Cancel Order',
     'change_status'   => 'Change Status',

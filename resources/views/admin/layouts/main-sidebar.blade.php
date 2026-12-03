@@ -205,6 +205,7 @@
                             <ul class="slide-menu">
                                 <li><a class="slide-item" href="{{ route('admin.stock') }}">{{__('admin/body.inve')}}</a></li>
                                 <li><a class="slide-item" href="{{ route('admin.stock.batches') }}">{{__('admin/sidebar.batches')}}</a></li>
+                                <li><a class="slide-item" href="{{ route('admin.stock.transactions') }}">{{__('admin/sidebar.transactions')}}</a></li>
                             </ul>
                         </li>
                     @endcan

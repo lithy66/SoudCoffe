@@ -70,13 +70,16 @@ class PurchaseOrder extends Model
         return $this->hasMany(PurchaseOrderItem::class);
     }
 
-    /** التعديل مسموح في المسودة بس */
     public function isEditable(): bool
     {
         return $this->status === self::STATUS_DRAFT;
     }
 
-    /** رقم الأمر: PO-2026-00001 */
+    public function isReceivable(): bool
+    {
+        return in_array($this->status, [self::STATUS_SENT, self::STATUS_PARTIALLY_RECEIVED], true);
+    }
+
     public static function generateNumber(): string
     {
         $year = now()->year;
