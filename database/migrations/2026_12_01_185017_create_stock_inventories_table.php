@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id();
             $table->foreignId('warehouse_id');
             $table->foreignId('material_id')->index();
-            $table->decimal('total_quantity', 15,3)->default(0);
-            $table->decimal('actual_quantity', 15,3)->default(0);
-            $table->decimal('reserved_quantity', 15,3)->default(0);
-            $table->decimal('average_cost', 10,4)->default(0);
+            $table->decimal('total_quantity', 10,3)->default(0);
+            $table->decimal('actual_quantity', 10,3)->default(0);
+            $table->decimal('reserved_quantity', 10,3)->default(0);
+            $table->decimal('average_cost', 10,2)->default(0);
             $table->timestamp('last_received_at')->nullable();
             $table->timestamp('last_issued_at')->nullable();
             $table->timestamps();

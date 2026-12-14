@@ -17,8 +17,8 @@ return new class extends Migration
             $table->foreignId('material_id')->index();
             $table->decimal('ordered_quantity', 15, 3);
             $table->decimal('received_quantity', 15, 3)->default(0);
-            $table->decimal('unit_cost', 10, 4);
-            $table->decimal('total_cost', 15, 2);
+            $table->decimal('unit_cost', 10, 2);
+            $table->decimal('total_cost', 10, 2);
             $table->text('notes')->nullable();
             $table->timestamps();
         });

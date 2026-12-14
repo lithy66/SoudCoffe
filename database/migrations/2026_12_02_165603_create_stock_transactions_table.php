@@ -23,7 +23,7 @@ return new class extends Migration
             ]);
             $table->decimal('quantity', 15, 3);
             $table->enum('direction', ['in', 'out']);
-            $table->decimal('unit_cost', 10, 4)->default(0);
+            $table->decimal('unit_cost', 10, 2)->default(0);
             $table->string('reference_type', 50)->nullable();
             $table->unsignedBigInteger('reference_id')->nullable();
             $table->foreignId('from_warehouse_id')->nullable();

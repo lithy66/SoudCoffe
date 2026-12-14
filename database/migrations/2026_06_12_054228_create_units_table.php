@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->integer('base_unit_id')->nullable();
             $table->string('symbol');
-            $table->decimal('conversion_factory', 15,6);
+            $table->decimal('conversion_factory', 10,3);
             $table->boolean('is_active')->default(1);
             $table->softDeletes();
             $table->timestamps();

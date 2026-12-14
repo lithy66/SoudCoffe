@@ -21,7 +21,7 @@ return new class extends Migration
             $table->date('expiry_date')->nullable();
             $table->decimal('initial_quantity', 15, 3);
             $table->decimal('remaining_quantity', 15, 3);
-            $table->decimal('unit_cost', 10, 4);
+            $table->decimal('unit_cost', 10, 2);
             $table->enum('status', ['active', 'consumed', 'expired', 'returned'])->default('active');
             $table->timestamps();
 
