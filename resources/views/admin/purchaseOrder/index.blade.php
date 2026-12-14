@@ -46,7 +46,7 @@
                         <table class="table text-md-nowrap" id="example1">
                             <thead>
                             <tr>
-                                <th class="wd-5p border-bottom-0"> # </th>
+{{--                                <th class="wd-5p border-bottom-0"> # </th>--}}
                                 <th class="wd-10p border-bottom-0">{{__('admin/body.po_number')}}</th>
                                 <th class="wd-15p border-bottom-0">{{__('admin/sidebar.suppliers')}}</th>
                                 <th class="wd-15p border-bottom-0">{{__('admin/sidebar.warehouse')}}</th>
@@ -67,9 +67,10 @@
                                     ][$value->status] ?? 'badge-secondary';
                                     $canChangeStatus = in_array($value->status, ['draft', 'sent']);
                                     $canDelete       = in_array($value->status, ['draft', 'cancelled']);
+                                    $canReceive      = in_array($value->status, ['sent', 'partially_received']);
                                 @endphp
                                 <tr class="@if($value->status == 'cancelled') bg-pink-transparent @endif">
-                                    <td>{{$value->id}}</td>
+{{--                                    <td>{{$value->id}}</td>--}}
                                     <td>{{$value->po_number}}</td>
                                     <td>{{$value->supplier?->company_name}}</td>
                                     <td>{{$value->warehouse?->name}}</td>
@@ -78,7 +79,7 @@
                                     <td><span class="badge {{$badge}}">{{__('admin/body.statuses.'.$value->status)}}</span></td>
                                     <td>{{$value->creator?->name}}</td>
                                     <td>
-                                        @if($value->isEditable() || ($canChangeStatus || $canDelete))
+                                        @if($value->isEditable() || ($canChangeStatus || $canDelete || $canReceive))
                                             <div class="dropdown">
                                                 <button aria-expanded="false" aria-haspopup="true" class="btn ripple btn-outline-primary btn-sm" data-toggle="dropdown" type="button">{{__('admin/body.action')}}<i class="fas fa-caret-down notif-text-start-5px"></i></button>
                                                 <div class="dropdown-menu tx-13">
@@ -87,6 +88,11 @@
                                                             <a class="dropdown-item" href="{{route('admin.purchaseOrder.edit',$value->id)}}"><i style="color: #0ba360" class="text-success ti-reload"></i>&nbsp;&nbsp; {{__('general.edit')}}</a>
                                                         @endcan
                                                     @endif
+                                                    @can('create-stock')
+                                                        @if($canReceive)
+                                                            <a class="dropdown-item" href="{{route('admin.purchaseOrder.receive',$value->id)}}"><i class="text-primary ti-download"></i>&nbsp;&nbsp;{{__('admin/receive.receive')}}</a>
+                                                        @endif
+                                                    @endcan
                                                     @can('approve-purchase-order')
                                                         @if($canChangeStatus)
                                                             <a class="dropdown-item" href="#update_status{{$value->id}}" data-toggle="modal"><i class="text-warning ti-back-right" ></i>&nbsp;&nbsp;{{__('general.edit').' '.__('admin/body.status') }}</a>

@@ -43,6 +43,7 @@
                                     <table class="table text-md-nowrap" id="example1">
                                         <thead>
                                         <tr>
+                                            <th class="wd-10p border-bottom-0">{{__('admin/body.code')}}</th>
                                             <th class="wd-10p border-bottom-0">{{__('admin/body.name')}}</th>
                                             <th class="wd-5p border-bottom-0">{{__('admin/body.status')}}</th>
                                             <th class="wd-10p border-bottom-0">{{__('general.create-d')}}</th>
@@ -52,6 +53,7 @@
                                         <tbody>
                                         @foreach($material as $value)
                                             <tr class="{{($value->is_active == 0)? 'bg-danger-transparent' : ''}}">
+                                                <td>{{$value->code}}</td>
                                                 <td>{{$value->name}}</td>
                                                 <td>{{$value->getActive() }}</td>
                                                 <td>{{$value->created_at->diffForHumans()}}</td>

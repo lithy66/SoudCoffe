@@ -15,4 +15,8 @@ return [
 
     'purchase-order-created-title' => 'أمر شراء جديد بانتظار الاعتماد',
     'purchase-order-created-body'  => 'أنشأ :creator أمر الشراء :po_number',
+
+    'purchase-order-received-title'            => 'تم استلام أمر شراء',
+    'purchase-order-received-body'             => 'تم استلام أمر الشراء :po_number بالكامل',
+    'purchase-order-partially-received-body'   => 'تم استلام جزء من أمر الشراء :po_number',
 ];

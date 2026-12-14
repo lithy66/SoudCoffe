@@ -29,8 +29,8 @@ class BranchRequest extends FormRequest
             'open' => 'required',
             'close' => 'required',
             'is_online' => 'boolean',
-            'is_active' => 'boolean',
         ];
+
         foreach (config('app.languages') as $key => $value)
         {
             $data[$key.'*.name'] = 'required|string|max:75|unique:branch_translations,name,'.$this->id.',branch_id';
@@ -50,7 +50,6 @@ class BranchRequest extends FormRequest
             'open.date_format' => __('messages.integer'),
             'close.date_format' => __('messages.integer'),
             'close.required' => __('messages.required'),
-            'is_active' => __('messages.integer'),
             'is_online' => __('messages.integer'),
 
             'ar.name.unique' => __('messages.unique'),

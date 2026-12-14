@@ -16,4 +16,8 @@ return [
 
     'purchase-order-created-title' => 'New purchase order awaiting approval',
     'purchase-order-created-body'  => ':creator created purchase order :po_number',
+
+    'purchase-order-received-title'            => 'Purchase order received',
+    'purchase-order-received-body'             => 'Purchase order :po_number was fully received',
+    'purchase-order-partially-received-body'   => 'Purchase order :po_number was partially received',
 ];

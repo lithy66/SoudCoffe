@@ -58,7 +58,6 @@
                         <table class="table text-md-nowrap" id="example1">
                             <thead>
                             <tr>
-                                <th class="wd-5p border-bottom-0"> # </th>
                                 <th class="border-bottom-0">{{__('admin/sidebar.warehouse')}}</th>
                                 <th class="border-bottom-0">{{__('admin/sidebar.materials')}}</th>
                                 <th class="border-bottom-0">{{__('admin/body.actual_quantity')}}</th>
@@ -74,11 +73,10 @@
                             @foreach($stocks as $value)
                                 @php
                                     $level = $value->stock_level;
-                                    $badge = ['out' => 'badge-danger', 'low' => 'badge-warning', 'reorder' => 'badge-info', 'ok' => 'badge-success'][$level];
-                                    $unit  = $value->material->unit->name;
+                                    $badge = ['out' => 'badge-danger', 'low' => 'badge-warning', 'reorder' => 'badge-info', 'ok' => 'badge-success'][$level] ?? 'badge-secondary';
+                                    $unit  = $value->material?->unit?->name;
                                 @endphp
                                 <tr class="@if($level == 'out') bg-pink-transparent @endif">
-                                    <td>{{$value->id}}</td>
                                     <td>{{$value->warehouse->name}}</td>
                                     <td>{{$value->material->code ? $value->material->code.' - ' : ''}}{{$value->material->name}}</td>
                                     <td>{{rtrim(rtrim(number_format($value->actual_quantity, 3), '0'), '.')}} {{$unit}}</td>
@@ -87,7 +85,7 @@
                                     <td>{{number_format($value->average_cost, 2)}}</td>
                                     <td>{{number_format($value->total_cost_value, 2)}}</td>
                                     <td>{{$value->last_received_at->diffForHumans()}}</td>
-                                    <td><span class="badge {{$badge}}">{{__('admin/stock.levels.'.$level)}}</span></td>
+                                    <td><span class="badge {{$badge}}">{{__('admin/body.levels.'.$level)}}</span></td>
                                 </tr>
                             @endforeach
                             </tbody>

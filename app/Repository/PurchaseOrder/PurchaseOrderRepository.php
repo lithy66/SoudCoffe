@@ -17,8 +17,6 @@ use Illuminate\Support\Facades\DB;
 
 class PurchaseOrderRepository implements PurchaseOrderRepositoryInterface
 {
-
-
     public function index()
     {
         $header_title   = __('admin/sidebar.purchase order');

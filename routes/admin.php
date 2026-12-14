@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\MaterialController;
 use App\Http\Controllers\Admin\MaterialSubCategoryController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\PurchaseOrderController;
+use App\Http\Controllers\Admin\PurchaseOrderReceiveController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\StockBatchController;
 use App\Http\Controllers\Admin\StockInventoryController;
@@ -115,6 +116,17 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('localeSessionRedire
             Route::post('/status', [ProductController::class, 'updateStatus'])->name('.status')->middleware('permission:edit-catalog,admin');
         });
         /* ############################### End Product ######################################## */
+        /* ############################### Begin Branch ######################################## */
+        Route::group(['prefix' => 'Branch', 'as' => 'branch', 'middleware' => ['role:admin']], function () {
+            Route::get('/', [BranchController::class, 'index'])->name('');
+            Route::get('/add', [BranchController::class, 'create'])->name('.add');
+            Route::post('/add', [BranchController::class, 'store'])->name('.store');
+            Route::get('/update/{branch}', [BranchController::class, 'edit'])->name('.edit');
+            Route::post('/update/', [BranchController::class, 'update'])->name('.update');
+            Route::post('/delete/', [BranchController::class, 'destroy'])->name('.delete');
+            Route::post('/status', [BranchController::class, 'updateStatus'])->name('.status');
+        });
+        /* ############################### End Branch ######################################## */
         /***********************************************************************************************/
         /* ############################### Begin Storage ######################################## */
         /* ############################### Begin Unit ######################################## */
@@ -203,19 +215,11 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('localeSessionRedire
             Route::post('/edit/', [PurchaseOrderController::class, 'update'])->name('.update')->middleware('permission:create-purchase-order,admin');
             Route::post('/delete/', [PurchaseOrderController::class, 'destroy'])->name('.delete')->middleware('permission:approve-purchase-order,admin');
             Route::post('/status', [PurchaseOrderController::class, 'updateStatus'])->name('.status')->middleware('permission:approve-purchase-order,admin');
+            Route::get('/receive/{purchaseOrder}', [PurchaseOrderReceiveController::class, 'create'])->name('.receive')->middleware('permission:create-stock,admin');
+            Route::post('/receive', [PurchaseOrderReceiveController::class, 'store'])->name('.receive.store')->middleware('permission:create-stock,admin');
         });
         /* ############################### End purchase order ######################################## */
-        /* ############################### Begin Branch ######################################## */
-        Route::group(['prefix' => 'Branch', 'as' => 'branch', 'middleware' => ['role:admin']], function () {
-            Route::get('/', [BranchController::class, 'index'])->name('');
-            Route::get('/add', [BranchController::class, 'create'])->name('.add');
-            Route::post('/add', [BranchController::class, 'store'])->name('.store');
-            Route::get('/update/{branch}', [BranchController::class, 'edit'])->name('.edit');
-            Route::post('/update/', [BranchController::class, 'update'])->name('.update');
-            Route::post('/delete/', [BranchController::class, 'destroy'])->name('.delete');
-            Route::post('/status', [BranchController::class, 'updateStatus'])->name('.status');
-        });
-        /* ############################### End Branch ######################################## */
+
         /* ############################### Start Stock Inventory ######################################## */
         Route::group(['prefix' => 'stock', 'as' => 'stock' ], function (){
             Route::get('/', [StockInventoryController::class, 'index'])->name('')->middleware('permission:view-stock,admin');

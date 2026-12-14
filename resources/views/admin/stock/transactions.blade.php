@@ -65,7 +65,6 @@
                         <table class="table text-md-nowrap" id="example1">
                             <thead>
                             <tr>
-                                <th class="wd-5p border-bottom-0"> # </th>
                                 <th class="border-bottom-0">{{__('admin/body.transaction_number')}}</th>
                                 <th class="border-bottom-0">{{__('admin/body.date')}}</th>
                                 <th class="border-bottom-0">{{__('admin/body.type')}}</th>
@@ -87,7 +86,6 @@
                                     $qty  = rtrim(rtrim(number_format($value->quantity, 3), '0'), '.');
                                 @endphp
                                 <tr>
-                                    <td>{{$value->id}}</td>
                                     <td>{{$value->transaction_number}}</td>
                                     <td>{{$value->created_at?->format('Y-m-d H:i')}}</td>
                                     <td>{{__('admin/body.types.'.$value->transaction_type)}}</td>

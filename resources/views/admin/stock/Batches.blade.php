@@ -58,7 +58,6 @@
                         <table class="table text-md-nowrap" id="example1">
                             <thead>
                             <tr>
-                                <th class="wd-5p border-bottom-0"> # </th>
                                 <th class="border-bottom-0">{{__('admin/body.batch_number')}}</th>
                                 <th class="border-bottom-0">{{__('admin/sidebar.warehouse')}}</th>
                                 <th class="border-bottom-0">{{__('admin/sidebar.materials')}}</th>
@@ -78,7 +77,6 @@
                                     $unit   = $value->material?->unit?->name;
                                 @endphp
                                 <tr class="@if($status == 'expired') bg-pink-transparent @endif">
-                                    <td>{{$value->id}}</td>
                                     <td>{{$value->batch_number}}</td>
                                     <td>{{$value->warehouse?->name}}</td>
                                     <td>{{$value->material?->code ? $value->material->code.' - ' : ''}}{{$value->material?->name}}</td>

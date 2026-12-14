@@ -212,6 +212,7 @@ return [
     'levels' => [
         'out'     => 'Out of Stock',
         'low'     => 'Below Minimum',
+        'order'   => 'Order',
         'reorder' => 'Needs Reorder',
         'ok'      => 'In Stock',
     ],
