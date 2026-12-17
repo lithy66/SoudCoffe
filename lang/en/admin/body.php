@@ -223,6 +223,9 @@ return [
         'partially_received' => 'Partially Received',
         'received'           => 'Received',
         'cancelled'          => 'Cancelled',
+        'pending' => 'Pending Approval',
+        'approved' => 'Approved',
+        'in_transit' => 'In Transit',
     ],
 
     'transaction_number' => 'Transaction No.',
@@ -248,14 +251,32 @@ return [
         'adjustment'     => 'Adjustment',
     ],
 
-    'approve'         => 'Approve Order',
+
     'cancel_order'    => 'Cancel Order',
     'change_status'   => 'Change Status',
     'approve_hint'    => 'Once approved, the order can no longer be edited.',
 
-    'not_editable'       => 'This order can no longer be edited after approval.',
+
     'status_not_allowed' => 'The status cannot be changed from its current state.',
-    'delete_not_allowed' => 'Only draft or cancelled orders can be deleted.',
-    'no_items'           => 'An order without items cannot be approved.',
-    'status_updated'     => 'Order status updated.',
+
+
+    'transfer_number' => 'Transfer No.',
+    'from_warehouse' => 'From Warehouse',
+    'destination' => 'Destination',
+    'warehouses_group' => 'Warehouses',
+    'branches_group' => 'Branches',
+    'requested_by' => 'Requested By',
+    'unit' => 'Unit',
+    'requested_quantity' => 'Requested Quantity',
+    'add_item' => 'Add Item',
+    'remove' => 'Remove',
+    'approve' => 'Approve Request',
+    'cancel_transfer' => 'Cancel Request',
+    'approve_hint_transfer' => 'Approval does not deduct any stock; deduction happens at dispatch.',
+
+
+    'no_items' => 'Cannot approve a request without items',
+
+    'same_warehouse' => 'Destination cannot be the same as the source warehouse',
+    'branch_no_warehouse' => 'This branch has no linked warehouse; create a branch-type warehouse for it first',
 ];

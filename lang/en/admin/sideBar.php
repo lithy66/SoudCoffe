@@ -61,7 +61,6 @@ return [
     'flavor' => 'Flavors',
     'roast level' => 'Roast Levels',
     'materials' => 'Materials',
-    'roastLevels' => 'RoastLevels',
     'unit' => 'Unit',
     'base unit' => 'Base Unit',
     'suppliers' => 'Suppliers',
@@ -95,6 +94,7 @@ return [
     'warehouse' => 'Warehouse',
     'purchase order' => 'Purchase Order',
     'transactions'       => 'Stock Transactions',
+    'stock-transfers' => 'Stock Transfers',
 
     'channels' => 'Channels',
 ];

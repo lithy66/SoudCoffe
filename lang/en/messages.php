@@ -62,5 +62,8 @@ return [
     'duplicate_material' => 'The material is repeated in more than one item',
     'quantity_gt'        => 'The quantity must be greater than zero',
     'cost_min'           => 'The unit cost cannot be negative',
+    'not_editable'       => 'This order can no longer be edited after approval.',
+    'delete_not_allowed' => 'Only pending or cancelled requests can be deleted',
+    'status_updated' => 'Request status updated',
 
 ];

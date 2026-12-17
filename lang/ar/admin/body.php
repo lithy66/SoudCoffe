@@ -98,8 +98,7 @@ return [
     'currency' => 'العمله',
     'lifeDays' => 'مده الصلاحية بالايام',
     'perishable' => 'قابلية التلف',
-    'items' => 'البنود',
-    'item' => 'بند',
+    'item' => 'صنف',
 
     'Processing' => 'تحميل ...',
     'general' => 'البيانات الاساسية',
@@ -219,8 +218,11 @@ return [
         'draft'              => 'مسودة',
         'sent'               => 'معتمد',
         'partially_received' => 'مستلم جزئياً',
-        'received'           => 'مستلم',
-        'cancelled'          => 'ملغي',
+        'pending' => 'بانتظار الاعتماد',
+        'approved' => 'معتمد',
+        'in_transit' => 'في الطريق',
+        'received' => 'تم الاستلام',
+        'cancelled' => 'ملغي',
     ],
 
     'transaction_number' => 'رقم الحركة',
@@ -246,16 +248,37 @@ return [
         'adjustment'     => 'تسوية',
     ],
 
-    'approve'         => 'اعتماد الأمر',
+
     'cancel_order'    => 'إلغاء الأمر',
     'change_status'   => 'تغيير الحالة',
     'approve_hint'    => 'بعد الاعتماد لا يمكن تعديل الأمر.',
 
-    'not_editable'       => 'لا يمكن تعديل الأمر بعد اعتماده.',
+
     'status_not_allowed' => 'لا يمكن تغيير الحالة من وضعها الحالي.',
-    'delete_not_allowed' => 'يمكن حذف المسودة أو الأمر الملغي فقط.',
-    'no_items'           => 'لا يمكن اعتماد أمر بدون بنود.',
-    'status_updated'     => 'تم تحديث حالة الأمر.',
+
+
+    'transfer_number' => 'رقم التحويل',
+    'from_warehouse' => 'من مخزن',
+    'destination' => 'إلى (الوجهة)',
+    'warehouses_group' => 'المخازن',
+    'branches_group' => 'الفروع',
+    'requested_by' => 'طالب التحويل',
+    'items' => 'الأصناف',
+    'unit' => 'الوحدة',
+    'requested_quantity' => 'الكمية المطلوبة',
+    'add_item' => 'إضافة صنف',
+    'remove' => 'حذف',
+
+    'approve' => 'اعتماد الطلب',
+    'cancel_transfer' => 'إلغاء الطلب',
+    'approve_hint_transfer' => 'الاعتماد لا يخصم أي كمية، الخصم بيحصل وقت الشحن.',
+
+
+
+    'no_items' => 'لا يمكن اعتماد طلب بدون أصناف',
+
+    'same_warehouse' => 'الوجهة لا يمكن أن تكون نفس المخزن المصدر',
+    'branch_no_warehouse' => 'هذا الفرع ليس له مخزن مرتبط، أنشئ له مخزن من نوع فرع أولاً',
 ];
       ################  End Admin  ################
 

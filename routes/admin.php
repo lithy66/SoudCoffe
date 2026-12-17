@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\StockBatchController;
 use App\Http\Controllers\Admin\StockInventoryController;
 use App\Http\Controllers\Admin\StockTransactionController;
+use App\Http\Controllers\Admin\StockTransferController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\CategoryController;
@@ -206,7 +207,7 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('localeSessionRedire
             Route::post('/status', [WarehouseController::class, 'updateStatus'])->name('.status')->middleware('permission:edit-warehouse,admin');
         });
         /* ############################### End Warehouse ######################################## */
-        /* ############################### Begin purchase order ######################################## */
+        /* ############################### Begin Purchase Order ######################################## */
         Route::group(['prefix' => 'purchaseOrder', 'as' => 'purchaseOrder'], function () {
             Route::get('/', [PurchaseOrderController::class, 'index'])->name('')->middleware('permission:create-purchase-order|approve-purchase-order,admin');
             Route::get('/add', [PurchaseOrderController::class, 'create'])->name('.add')->middleware('permission:create-purchase-order,admin');
@@ -218,8 +219,18 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('localeSessionRedire
             Route::get('/receive/{purchaseOrder}', [PurchaseOrderReceiveController::class, 'create'])->name('.receive')->middleware('permission:create-stock,admin');
             Route::post('/receive', [PurchaseOrderReceiveController::class, 'store'])->name('.receive.store')->middleware('permission:create-stock,admin');
         });
-        /* ############################### End purchase order ######################################## */
-
+        /* ############################### End Purchase Order ######################################## */
+        /* ############################### Start Stock Transfer ######################################## */
+        Route::group(['prefix' => 'stock-transfer', 'as' => 'stockTransfer' ], function (){
+            Route::get('/', [StockTransferController::class, 'index'])->name('')->middleware('permission:create-transfer|approve-transfer,admin');
+            Route::get('/add', [StockTransferController::class, 'create'])->name('.add')->middleware('permission:create-transfer,admin');
+            Route::post('/store', [StockTransferController::class, 'store'])->name('.store')->middleware('permission:create-transfer,admin');
+            Route::get('/edit/{stockTransfer}', [StockTransferController::class, 'edit'])->name('.edit')->middleware('permission:create-transfer,admin');
+            Route::post('/update', [StockTransferController::class, 'update'])->name('.update')->middleware('permission:create-transfer,admin');
+            Route::post('/delete', [StockTransferController::class, 'destroy'])->name('.delete')->middleware('permission:approve-transfer,admin');
+            Route::post('/status', [StockTransferController::class, 'updateStatus'])->name('.status')->middleware('permission:approve-transfer,admin');
+        });
+        /* ############################### End Stock Transfer ######################################## */
         /* ############################### Start Stock Inventory ######################################## */
         Route::group(['prefix' => 'stock', 'as' => 'stock' ], function (){
             Route::get('/', [StockInventoryController::class, 'index'])->name('')->middleware('permission:view-stock,admin');

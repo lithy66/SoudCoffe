@@ -206,9 +206,12 @@
                                 <li><a class="slide-item" href="{{ route('admin.stock') }}">{{__('admin/body.inve')}}</a></li>
                                 <li><a class="slide-item" href="{{ route('admin.stock.batches') }}">{{__('admin/sidebar.batches')}}</a></li>
                                 <li><a class="slide-item" href="{{ route('admin.stock.transactions') }}">{{__('admin/sidebar.transactions')}}</a></li>
+                                @endcan
+                                @canany(['approve-transfer', 'create-transfer'])
+                                <li><a class="slide-item" href="{{ route('admin.stockTransfer') }}">{{__('admin/sidebar.stock-transfers')}}</a></li>
+                                    @endcanany
                             </ul>
                         </li>
-                    @endcan
 
 {{--                    ######################################################### End Storage ################################################################--}}
 					<li class="side-item side-item-category">COMPONENTS</li>

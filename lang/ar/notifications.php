@@ -19,4 +19,7 @@ return [
     'purchase-order-received-title'            => 'تم استلام أمر شراء',
     'purchase-order-received-body'             => 'تم استلام أمر الشراء :po_number بالكامل',
     'purchase-order-partially-received-body'   => 'تم استلام جزء من أمر الشراء :po_number',
+
+    'stock-transfer-created-title' => 'طلب تحويل جديد بانتظار الاعتماد',
+    'stock-transfer-created-body' => ':requester طلب تحويل :transfer_number',
 ];

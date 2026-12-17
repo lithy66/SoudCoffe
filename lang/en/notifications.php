@@ -20,4 +20,7 @@ return [
     'purchase-order-received-title'            => 'Purchase order received',
     'purchase-order-received-body'             => 'Purchase order :po_number was fully received',
     'purchase-order-partially-received-body'   => 'Purchase order :po_number was partially received',
+
+    'stock-transfer-created-title' => 'New transfer request awaiting approval',
+    'stock-transfer-created-body' => ':requester requested transfer :transfer_number',
 ];

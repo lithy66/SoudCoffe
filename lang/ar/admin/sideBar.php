@@ -63,6 +63,7 @@ return [
     'unit' => 'الوحدات',
     'base unit' => 'اجزاء الوحدات',
     'suppliers' => 'الموردين',
+    'materials' => 'الخامات',
     'materialC' => 'تصنيفات الخامات',
     'materialSC' => 'تصنيفات فرعية للخامات',
     'branches' => 'الفروع',
@@ -93,8 +94,7 @@ return [
     'warehouse' => 'المخزن',
     'purchase order' => 'اوامر الشراء',
     'transactions'       => 'حركات المخزن',
+    'stock-transfers' => 'تحويلات المخزون',
 
-    'materials' => 'الخامات',
-    'roastLevels' => 'مادة',
     'channels' => 'المحطات',
 ];

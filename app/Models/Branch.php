@@ -37,7 +37,7 @@ class Branch extends Model implements TranslatableContract
 
     public function warehouse()
     {
-       return $this->hasMany();
+       return $this->hasMany(Warehouse::class);
     }
 
     public function getType()

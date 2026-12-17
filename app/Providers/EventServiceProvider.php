@@ -6,10 +6,12 @@ use App\Events\AdminRoleAssigned;
 use App\Events\PurchaseOrderCreated;
 use App\Events\PurchaseOrderReceived;
 use App\Events\RolePermissionsUpdated;
+use App\Events\StockTransferCreated;
 use App\Listeners\SendPurchaseOrderCreatedNotification;
 use App\Listeners\SendPurchaseOrderReceivedNotification;
 use App\Listeners\SendRoleAssignedNotification;
 use App\Listeners\SendRolePermissionsUpdatedNotification;
+use App\Listeners\SendStockTransferCreatedNotification;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -40,6 +42,10 @@ class EventServiceProvider extends ServiceProvider
 
         PurchaseOrderReceived::class => [
             SendPurchaseOrderReceivedNotification::class,
+        ],
+
+        StockTransferCreated::class => [
+            SendStockTransferCreatedNotification::class,
         ],
     ];
 
