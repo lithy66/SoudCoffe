@@ -144,7 +144,7 @@ class AdminController extends Controller
      * @param $id
      * @return Factory|View
      */
-    public function edit($id)
+    public function editAccount($id)
     {
         $data['admin'] = Admin::singleAdmin($id);
         $data['branches'] = Branch::active();
@@ -158,6 +158,17 @@ class AdminController extends Controller
             return abort(404);
     }
 
+    public function edit($id)
+    {
+        $data['admin'] = Admin::singleAdmin($id);
+        if (!empty($data['admin']))
+        {
+            $data['header_title'] = __('auth.edit profile');
+            return view('admin.auth.edit-profile', $data);
+        }
+        return abort(404);
+    }
+
     /**
      * Update the specified resource in storage.
      * @param AdminRegisterRequest $request
@@ -165,7 +176,7 @@ class AdminController extends Controller
      * @return RedirectResponse
      */
 
-    public function update(AdminRegisterRequest $request, $id)
+    public function updateAccount(AdminRegisterRequest $request, $id)
     {
         $admin   = Admin::findOrFail($id);
         $current = auth('admin')->user();
@@ -250,6 +261,45 @@ class AdminController extends Controller
         if ($roleChanged) {
             AdminRoleAssigned::dispatch($admin, $newRole);
         }
+
+        session()->flash('true');
+        return redirect(route('admin.account.admin-list'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $admin   = Admin::findOrFail($id);
+
+        DB::beginTransaction();
+
+        try {
+            $admin->name = trim($request->name);
+            $admin->phone = trim($request->phone);
+            if (!empty($request->password))
+            {
+                $admin->password = Hash::make($request->password);
+            }
+
+            $admin->save();
+
+            $profile = UserProfile::firstOrNew(['admin_id' => $admin->id]);
+            $profile->admin_id = $admin->id;
+            $profile->birth_date = $request->birth_date;
+            $profile->address = $request->address;
+            $profile->emergency_contact = $request->emergency_contact;
+            $profile->save();
+
+            if ($request->has('photo')){
+                $this->Delete_attachment($admin->id, Admin::class, 'upload_image');
+                $this->upload($request, 'photo', 'Admins', 'upload_image', $id, Admin::class);
+            }
+
+            DB::commit();
+        } catch (\Exception $exception) {
+            DB::rollBack();
+            return redirect()->route('admin.account.admin-list')->withErrors(['error' => $exception->getMessage()]);
+        }
+
 
         session()->flash('true');
         return redirect(route('admin.account.admin-list'));

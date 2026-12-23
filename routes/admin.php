@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\StockBatchController;
 use App\Http\Controllers\Admin\StockInventoryController;
 use App\Http\Controllers\Admin\StockTransactionController;
 use App\Http\Controllers\Admin\StockTransferController;
+use App\Http\Controllers\Admin\StockTransferFlowController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\CategoryController;
@@ -229,6 +230,11 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('localeSessionRedire
             Route::post('/update', [StockTransferController::class, 'update'])->name('.update')->middleware('permission:create-transfer,admin');
             Route::post('/delete', [StockTransferController::class, 'destroy'])->name('.delete')->middleware('permission:approve-transfer,admin');
             Route::post('/status', [StockTransferController::class, 'updateStatus'])->name('.status')->middleware('permission:approve-transfer,admin');
+            Route::get('/show/{stockTransfer}', [StockTransferFlowController::class, 'show'])->name('.show')->middleware('permission:create-transfer|approve-transfer,admin');
+            Route::post('/dispatch', [StockTransferFlowController::class, 'dispatchTransfer'])->name('.dispatch')->middleware('permission:create-transfer,admin');
+            Route::get('/receive/{stockTransfer}', [StockTransferFlowController::class, 'receive'])->name('.receive')->middleware('permission:create-transfer,admin');
+            Route::post('/receive', [StockTransferFlowController::class, 'receiveStore'])->name('.receive.store')->middleware('permission:create-transfer,admin');
+            Route::post('/resolve', [StockTransferFlowController::class, 'resolve'])->name('.resolve')->middleware('permission:approve-transfer,admin');
         });
         /* ############################### End Stock Transfer ######################################## */
         /* ############################### Start Stock Inventory ######################################## */
@@ -262,6 +268,8 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('localeSessionRedire
         Route::group(['prefix' => 'account', 'as' => 'account.'], function () {
             Route::get('/profile/{admin}', [AdminController::class, 'edit'])->name('profileEdit');
             Route::post('/profile/{admin}', [AdminController::class, 'update'])->name('profileUpdate');
+            Route::get('/edit-account/{admin}', [AdminController::class, 'editAccount'])->name('editAccount');
+            Route::post('/edit-account/{admin}', [AdminController::class, 'updateAccount'])->name('updateAccount');
             Route::post('/logout', [AdminController::class, 'logout'])->name('logout');
             Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
             Route::get('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');

@@ -25,7 +25,7 @@ return new class extends Migration
                 'damaged', 'lost_in_transit', 'sender_shortage', 'counting_error', 'other',
             ])->nullable();
             $table->text('variance_notes')->nullable();
-            $table->enum('variance_status', ['none', 'pending', 'accepted_loss', 'returned_to_source'])->default('none')->index();
+            $table->enum('variance_status', ['none', 'pending', 'accepted_loss', 'returned_to_source', 'charged_to_receiver'])->default('none')->index();
             $table->foreignId('variance_resolved_by')->nullable();
             $table->timestamp('variance_resolved_at')->nullable();
 

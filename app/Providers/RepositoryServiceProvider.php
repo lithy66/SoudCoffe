@@ -14,6 +14,7 @@ use App\Interfaces\StockBatch\StockBatchInterface;
 use App\Interfaces\StockInventory\StockInventoryInterface;
 use App\Interfaces\StockTransaction\StockTransactionInterface;
 use App\Interfaces\StockTransfer\StockTransferInterface;
+use App\Interfaces\StockTransferFlow\StockTransferFlowInterface;
 use App\Interfaces\Supplier\SupplierRepositoryInterface;
 use App\Interfaces\RoastLevels\RoastLevelsRepositoryInterface;
 use App\Interfaces\Branch\BranchRepositoryInterface;
@@ -32,6 +33,7 @@ use App\Repository\StockBatch\StockBatchRepository;
 use App\Repository\StockInventory\StockInventoryRepository;
 use App\Repository\StockTransaction\StockTransactionRepository;
 use App\Repository\StockTransfer\StockTransferRepository;
+use App\Repository\StockTransferFlow\StockTransferFlowRepository;
 use App\Repository\Supplier\SupplierRepository;
 use App\Repository\RoastLevels\RoastLevelsRepository;
 use App\Repository\Branch\BranchRepository;
@@ -69,6 +71,7 @@ class RepositoryServiceProvider extends ServiceProvider
         $this->app->bind(StockTransactionInterface::class, StockTransactionRepository::class);
         $this->app->bind(PurchaseOrderReceiveInterface::class, PurchaseOrderReceiveRepository::class);
         $this->app->bind(StockTransferInterface::class, StockTransferRepository::class);
+        $this->app->bind(StockTransferFlowInterface::class, StockTransferFlowRepository::class);
     }
 
     /**

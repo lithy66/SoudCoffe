@@ -248,15 +248,10 @@ return [
         'adjustment'     => 'تسوية',
     ],
 
-
     'cancel_order'    => 'إلغاء الأمر',
     'change_status'   => 'تغيير الحالة',
     'approve_hint'    => 'بعد الاعتماد لا يمكن تعديل الأمر.',
-
-
     'status_not_allowed' => 'لا يمكن تغيير الحالة من وضعها الحالي.',
-
-
     'transfer_number' => 'رقم التحويل',
     'from_warehouse' => 'من مخزن',
     'destination' => 'إلى (الوجهة)',
@@ -268,17 +263,58 @@ return [
     'requested_quantity' => 'الكمية المطلوبة',
     'add_item' => 'إضافة صنف',
     'remove' => 'حذف',
-
     'approve' => 'اعتماد الطلب',
     'cancel_transfer' => 'إلغاء الطلب',
     'approve_hint_transfer' => 'الاعتماد لا يخصم أي كمية، الخصم بيحصل وقت الشحن.',
-
-
-
     'no_items' => 'لا يمكن اعتماد طلب بدون أصناف',
-
     'same_warehouse' => 'الوجهة لا يمكن أن تكون نفس المخزن المصدر',
     'branch_no_warehouse' => 'هذا الفرع ليس له مخزن مرتبط، أنشئ له مخزن من نوع فرع أولاً',
+
+    'material' => 'الخامة',
+    'transfer_details' => 'تفاصيل التحويل',
+    'view_details' => 'عرض التفاصيل',
+    'dispatch' => 'شحن',
+    'dispatch_hint' => 'هيتم خصم الكميات من المخزن المصدر الآن (الأقرب انتهاءً أولاً)، وبعدها لازم حد تاني يستلمها.',
+    'dispatched_done' => 'تم شحن التحويل وخصم الكميات من المصدر',
+    'receive_transfer' => 'استلام التحويل',
+    'confirm_receive' => 'تأكيد الاستلام',
+    'received_done' => 'تم استلام التحويل',
+    'dispatched_by' => 'الشاحن',
+    'received_by' => 'المستلم',
+    'dispatched_quantity' => 'الكمية المشحونة',
+    'received_quantity' => 'الكمية المستلمة',
+    'variance' => 'الفرق',
+    'variance_reason' => 'سبب الفرق',
+    'variance_notes' => 'توضيح الفرق (مطلوب)',
+    'variance_rule_hint' => 'لو الكمية المستلمة أقل من المشحونة لازم تختار السبب وتكتب توضيح. الفرق بيتسجل باسمك كحركة هالك على الوجهة، وبيستنى قرار من الأدمن.',
+    'variance_reasons' => [
+        'damaged' => 'تالف',
+        'lost_in_transit' => 'ضاع في الطريق',
+        'sender_shortage' => 'المرسل شحن كمية أقل من المكتوب',
+        'counting_error' => 'خطأ في العد',
+        'other' => 'سبب آخر',
+    ],
+    'variance_statuses' => [
+        'none' => 'لا يوجد فرق',
+        'pending' => 'بانتظار القرار',
+        'accepted_loss' => 'خسارة مقبولة',
+        'returned_to_source' => 'أعيد للمصدر',
+        'charged_to_receiver' => 'على حساب المستلم',
+    ],
+    'resolve_variance' => 'قرار في الفرق',
+    'accepted_loss_option' => 'قبول الفرق كخسارة (الهالك المسجل يفضل زي ما هو)',
+    'returned_option' => 'إرجاع الفرق للمخزن المصدر (يُحسب على الشاحن)',
+    'charged_option' => 'تحميل الفرق على المستلم (:name) لأنه إهمال منه',
+    'resolve_hint' => 'القرار نهائي ويتسجل باسمك وبوقته.',
+    'variance_resolved' => 'تم تسجيل القرار',
+    'insufficient_stock' => 'الكمية المتاحة من :material غير كافية (المتاح :available والمطلوب :needed)',
+    'not_in_transit' => 'هذا التحويل ليس في حالة "في الطريق"',
+    'received_exceeds' => 'المستلم لا يمكن أن يزيد عن المشحون (:max)',
+    'reason_required' => 'اختر سبب الفرق',
+    'notes_required' => 'اكتب توضيحاً للفرق (5 أحرف على الأقل)',
+    'receiver_same_as_dispatcher' => 'الشاحن لا يمكنه استلام نفس التحويل',
+    'resolver_conflict' => 'من شحن أو استلم هذا التحويل لا يمكنه اتخاذ قرار في الفرق',
+    'variance_already_resolved' => 'تم اتخاذ قرار في هذا الفرق مسبقاً',
 ];
       ################  End Admin  ################
 

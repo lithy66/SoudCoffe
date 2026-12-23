@@ -251,15 +251,10 @@ return [
         'adjustment'     => 'Adjustment',
     ],
 
-
     'cancel_order'    => 'Cancel Order',
     'change_status'   => 'Change Status',
     'approve_hint'    => 'Once approved, the order can no longer be edited.',
-
-
     'status_not_allowed' => 'The status cannot be changed from its current state.',
-
-
     'transfer_number' => 'Transfer No.',
     'from_warehouse' => 'From Warehouse',
     'destination' => 'Destination',
@@ -273,10 +268,53 @@ return [
     'approve' => 'Approve Request',
     'cancel_transfer' => 'Cancel Request',
     'approve_hint_transfer' => 'Approval does not deduct any stock; deduction happens at dispatch.',
-
-
     'no_items' => 'Cannot approve a request without items',
-
     'same_warehouse' => 'Destination cannot be the same as the source warehouse',
     'branch_no_warehouse' => 'This branch has no linked warehouse; create a branch-type warehouse for it first',
+
+    'material' => 'Material',
+    'transfer_details' => 'Transfer Details',
+    'view_details' => 'View Details',
+    'dispatch' => 'Dispatch',
+    'dispatch_hint' => 'Quantities will be deducted from the source warehouse now (earliest expiry first), and someone else must then receive them.',
+    'dispatched_done' => 'Transfer dispatched and quantities deducted from the source',
+    'receive_transfer' => 'Receive Transfer',
+    'confirm_receive' => 'Confirm Receipt',
+    'received_done' => 'Transfer received',
+    'dispatched_by' => 'Dispatched By',
+    'received_by' => 'Received By',
+    'dispatched_quantity' => 'Dispatched Quantity',
+    'received_quantity' => 'Received Quantity',
+    'variance' => 'Variance',
+    'variance_reason' => 'Variance Reason',
+    'variance_notes' => 'Explain the variance (required)',
+    'variance_rule_hint' => 'If the received quantity is less than dispatched you must choose a reason and explain. The variance is recorded under your name as a wastage movement at the destination and waits for an admin\'s decision.',
+    'variance_reasons' => [
+        'damaged' => 'Damaged',
+        'lost_in_transit' => 'Lost in transit',
+        'sender_shortage' => 'Sender shipped less than stated',
+        'counting_error' => 'Counting error',
+        'other' => 'Other',
+    ],
+    'variance_statuses' => [
+        'none' => 'No variance',
+        'pending' => 'Awaiting decision',
+        'accepted_loss' => 'Accepted loss',
+        'returned_to_source' => 'Returned to source',
+        'charged_to_receiver' => 'Charged to receiver',
+    ],
+    'resolve_variance' => 'Resolve Variance',
+    'accepted_loss_option' => 'Accept as a loss (the recorded wastage stays as is)',
+    'returned_option' => 'Return to the source warehouse (held against the dispatcher)',
+    'charged_option' => 'Charge the variance to the receiver (:name) as negligence',
+    'resolve_hint' => 'The decision is final and is recorded under your name and time.',
+    'variance_resolved' => 'Decision recorded',
+    'insufficient_stock' => 'Not enough stock of :material (available :available, needed :needed)',
+    'not_in_transit' => 'This transfer is not in transit',
+    'received_exceeds' => 'Received cannot exceed dispatched (:max)',
+    'reason_required' => 'Choose a variance reason',
+    'notes_required' => 'Explain the variance (at least 5 characters)',
+    'receiver_same_as_dispatcher' => 'The dispatcher cannot receive the same transfer',
+    'resolver_conflict' => 'Whoever dispatched or received this transfer cannot decide on its variance',
+    'variance_already_resolved' => 'A decision was already made on this variance',
 ];

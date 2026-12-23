@@ -11,6 +11,7 @@ class StockTransferItem extends Model
     public const VARIANCE_PENDING            = 'pending';
     public const VARIANCE_ACCEPTED_LOSS      = 'accepted_loss';
     public const VARIANCE_RETURNED_TO_SOURCE = 'returned_to_source';
+    public const VARIANCE_CHARGED_TO_RECEIVER = 'charged_to_receiver';
 
     public const VARIANCE_REASONS = ['damaged', 'lost_in_transit', 'sender_shortage', 'counting_error', 'other'];
 
@@ -37,6 +38,16 @@ class StockTransferItem extends Model
     public function material()
     {
         return $this->belongsTo(Material::class);
+    }
+
+    public function batches()
+    {
+        return $this->hasMany(StockTransferItemBatch::class);
+    }
+
+    public function resolver()
+    {
+        return $this->belongsTo(Admin::class, 'variance_resolved_by');
     }
 
     public function getVarianceQuantityAttribute(): float

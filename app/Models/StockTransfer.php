@@ -67,10 +67,24 @@ class StockTransfer extends Model
         return $this->hasMany(StockTransferItem::class);
     }
 
-
     public function isEditable(): bool
     {
         return $this->status === self::STATUS_PENDING;
+    }
+
+    public function isDispatchable(): bool
+    {
+        return $this->status === self::STATUS_APPROVED;
+    }
+
+    public function isReceivable(): bool
+    {
+        return $this->status === self::STATUS_IN_TRANSIT;
+    }
+
+    public function hasOpenVariance(): bool
+    {
+        return $this->items->contains(fn ($item) => $item->variance_status === StockTransferItem::VARIANCE_PENDING);
     }
 
 

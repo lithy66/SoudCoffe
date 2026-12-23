@@ -23,4 +23,11 @@ return [
 
     'stock-transfer-created-title' => 'New transfer request awaiting approval',
     'stock-transfer-created-body' => ':requester requested transfer :transfer_number',
+
+    'stock-transfer-dispatched-title' => 'A transfer is on its way',
+    'stock-transfer-dispatched-body' => ':dispatcher dispatched transfer :transfer_number, ready to receive',
+    'stock-transfer-received-title' => 'Transfer received',
+    'stock-transfer-received-body' => ':receiver received transfer :transfer_number',
+    'stock-transfer-variance-title' => 'A transfer variance awaits your decision',
+    'stock-transfer-variance-body' => 'Transfer :transfer_number was received with less than dispatched (receiver: :receiver)',
 ];

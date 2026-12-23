@@ -152,7 +152,7 @@
                                 @enderror
                             </div>
                             <div class="col-md-4">
-                                <label for="projectinput1">{{__('admin/body.salary')}} {{Auth::user()->role === 'warehouse manager'}}</label>
+                                <label for="projectinput1">{{__('admin/body.salary')}}</label>
                                 <input type="text" class="form-control" id="inputName" name="salary" @if(Auth::user()->role != 'admin') disabled @endif value="{{ old('salary', $admin->profile?->salary)}}">
                                 @error('salary')
                                 <span class="alert text-danger">{{$message}}</span>

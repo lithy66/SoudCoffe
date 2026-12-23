@@ -22,4 +22,11 @@ return [
 
     'stock-transfer-created-title' => 'طلب تحويل جديد بانتظار الاعتماد',
     'stock-transfer-created-body' => ':requester طلب تحويل :transfer_number',
+
+    'stock-transfer-dispatched-title' => 'تحويل في الطريق إليك',
+    'stock-transfer-dispatched-body' => ':dispatcher شحن التحويل :transfer_number وهو جاهز للاستلام',
+    'stock-transfer-received-title' => 'تم استلام التحويل',
+    'stock-transfer-received-body' => ':receiver استلم التحويل :transfer_number',
+    'stock-transfer-variance-title' => 'فرق في تحويل بانتظار قرارك',
+    'stock-transfer-variance-body' => 'التحويل :transfer_number فيه كمية مستلمة أقل من المشحونة (المستلم: :receiver)',
 ];

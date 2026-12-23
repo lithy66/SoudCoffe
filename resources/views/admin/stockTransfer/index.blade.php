@@ -76,31 +76,41 @@
                                     <td>{{$value->requester?->name}}</td>
                                     <td>{{$value->created_at?->diffForHumans()}}</td>
                                     <td>
-                                        @if($value->isEditable() || $canChangeStatus || $canDelete)
-                                            <div class="dropdown">
-                                                <button aria-expanded="false" aria-haspopup="true" class="btn ripple btn-outline-primary btn-sm" data-toggle="dropdown" type="button">{{__('admin/body.action')}}<i class="fas fa-caret-down notif-text-start"></i></button>
-                                                <div class="dropdown-menu tx-13">
+                                        <div class="dropdown">
+                                            <button aria-expanded="false" aria-haspopup="true" class="btn ripple btn-outline-primary btn-sm" data-toggle="dropdown" type="button">{{__('admin/body.action')}}<i class="fas fa-caret-down notif-text-start"></i></button>
+                                            <div class="dropdown-menu tx-13">
+                                                <a class="dropdown-item" href="{{route('admin.stockTransfer.show',$value->id)}}"><i class="text-primary ti-eye"></i>&nbsp;&nbsp; {{__('admin/body.view_details')}}</a>
+                                                @can('create-transfer')
                                                     @if($value->isEditable())
-                                                        @can('create-transfer')
-                                                            <a class="dropdown-item" href="{{route('admin.stockTransfer.edit',$value->id)}}"><i style="color: #0ba360" class="text-success ti-reload"></i>&nbsp;&nbsp; {{__('general.edit')}}</a>
-                                                        @endcan
+                                                        <a class="dropdown-item" href="{{route('admin.stockTransfer.edit',$value->id)}}"><i style="color: #0ba360" class="text-success ti-reload"></i>&nbsp;&nbsp; {{__('general.edit')}}</a>
                                                     @endif
-                                                    @can('approve-transfer')
-                                                        @if($canChangeStatus)
-                                                            <a class="dropdown-item" href="#update_status{{$value->id}}" data-toggle="modal"><i class="text-warning ti-back-right"></i>&nbsp;&nbsp;{{__('admin/body.change_status')}}</a>
-                                                        @endif
-                                                        @if($canDelete)
-                                                            <a class="dropdown-item" href="#delete{{$value->id}}" data-toggle="modal"><i class="text-danger ti-trash"></i>&nbsp;&nbsp; {{__('general.delete')}}</a>
-                                                        @endif
-                                                    @endcan
-                                                </div>
+                                                    @if($value->isDispatchable())
+                                                        <a class="dropdown-item" href="#dispatch{{$value->id}}" data-toggle="modal"><i class="text-warning ti-truck"></i>&nbsp;&nbsp;{{__('admin/body.dispatch')}}</a>
+                                                    @endif
+                                                    @if($value->isReceivable())
+                                                        <a class="dropdown-item" href="{{route('admin.stockTransfer.receive',$value->id)}}"><i class="text-success ti-check-box"></i>&nbsp;&nbsp;{{__('admin/body.receive_transfer')}}</a>
+                                                    @endif
+                                                @endcan
+                                                @can('approve-transfer')
+                                                    @if($canChangeStatus)
+                                                        <a class="dropdown-item" href="#update_status{{$value->id}}" data-toggle="modal"><i class="text-warning ti-back-right"></i>&nbsp;&nbsp;{{__('admin/body.change_status')}}</a>
+                                                    @endif
+                                                    @if($canDelete)
+                                                        <a class="dropdown-item" href="#delete{{$value->id}}" data-toggle="modal"><i class="text-danger ti-trash"></i>&nbsp;&nbsp; {{__('general.delete')}}</a>
+                                                    @endif
+                                                @endcan
                                             </div>
-                                        @endif
+                                        </div>
                                     </td>
                                 </tr>
                                 @can('approve-transfer')
                                     @include('admin.stockTransfer.delete')
                                     @include('admin.stockTransfer.update_status')
+                                @endcan
+                                @can('create-transfer')
+                                    @if($value->isDispatchable())
+                                        @include('admin.stockTransfer.dispatch')
+                                    @endif
                                 @endcan
                             @endforeach
                             </tbody>
