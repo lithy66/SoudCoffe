@@ -10,6 +10,7 @@ use App\Models\Branch;
 use App\Models\Material;
 use App\Models\StockTransfer;
 use App\Models\Warehouse;
+use App\Services\StockTransferService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -35,6 +36,7 @@ class StockTransferRepository implements StockTransferInterface
     public function store($request)
     {
         [$toWarehouseId, $toBranchId] = $this->resolveDestination($request);
+        $this->checkStock($request);
 
         $transfer = DB::transaction(function () use ($request, $toWarehouseId, $toBranchId) {
             $transfer = StockTransfer::create([
@@ -79,6 +81,7 @@ class StockTransferRepository implements StockTransferInterface
         }
 
         [$toWarehouseId, $toBranchId] = $this->resolveDestination($request);
+        $this->checkStock($request);
 
         DB::transaction(function () use ($request, $transfer, $toWarehouseId, $toBranchId) {
             $transfer->update([
@@ -177,6 +180,27 @@ class StockTransferRepository implements StockTransferInterface
         }
 
         return [['material_id' => '', 'requested_quantity' => '', 'notes' => '']];
+    }
+
+    private function checkStock($request): void
+    {
+        $service = app(StockTransferService::class);
+        $from    = (int) $request->input('from_warehouse_id');
+        $errors  = [];
+
+        foreach ($request->input('items', []) as $key => $row) {
+            $available = $service->availableQuantity($from, (int) $row['material_id']);
+
+            if ((float) $row['requested_quantity'] > $available + 0.0005) {
+                $errors["items.$key.requested_quantity"] = __('admin/body.available_only', [
+                    'available' => rtrim(rtrim(number_format($available, 3, '.', ''), '0'), '.') ?: '0',
+                ]);
+            }
+        }
+
+        if ($errors) {
+            throw ValidationException::withMessages($errors);
+        }
     }
 
     /**

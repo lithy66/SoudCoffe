@@ -23,7 +23,22 @@ class StockTransferService
      * true  = اللي شحن مايقدرش يستلم، واللي شحن أو استلم مايقدرش يقرر في الفرق.
      * خليها false مؤقتاً لو بتجرب لوحدك على حساب واحد.
      */
-    public const SEPARATE_DUTIES = false;
+    public const SEPARATE_DUTIES = true;
+
+    public function availableQuantity(int $warehouseId, int $materialId): float
+    {
+        $inventory = StockInventory::where('warehouse_id', $warehouseId)->where('material_id', $materialId)->first();
+
+        $inventoryAvailable = $inventory ? (float) $inventory->actual_quantity - (float) $inventory->reserved_quantity : 0;
+
+        $batchesSum = (float) StockBatch::where('warehouse_id', $warehouseId)
+            ->where('material_id', $materialId)
+            ->where('status', StockBatch::STATUS_ACTIVE)
+            ->where(fn ($q) => $q->whereNull('expiry_date')->orWhere('expiry_date', '>=', now()->toDateString()))
+            ->sum('remaining_quantity');
+
+        return max(round(min($inventoryAvailable, $batchesSum), 3), 0);
+    }
 
     /* ───────────────────────── الشحن ───────────────────────── */
 
@@ -346,11 +361,11 @@ class StockTransferService
                 'batch_number'       => $number,
                 'supplier_id'        => $source->supplier_id,
                 'received_date'      => now()->toDateString(),
-                'expiry_date'        => $source->expiry_date?->toDateString(),
                 'initial_quantity'   => $qty,
                 'remaining_quantity' => $qty,
                 'unit_cost'          => $source->unit_cost,
                 'status'             => StockBatch::STATUS_ACTIVE,
+                'expiry_date'        => $source->expiry_date?->toDateString(),
             ]);
         }
 
