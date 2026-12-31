@@ -95,6 +95,7 @@ return [
     'purchase order' => 'Purchase Order',
     'transactions'       => 'Stock Transactions',
     'stock-transfers' => 'Stock Transfers',
+    'stock-adjustments' => 'Stock Adjustments',
 
     'channels' => 'Channels',
 ];

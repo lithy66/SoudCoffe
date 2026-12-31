@@ -6,6 +6,8 @@ use App\Events\AdminRoleAssigned;
 use App\Events\PurchaseOrderCreated;
 use App\Events\PurchaseOrderReceived;
 use App\Events\RolePermissionsUpdated;
+use App\Events\StockAdjustmentApplied;
+use App\Events\StockAdjustmentCreated;
 use App\Events\StockTransferCreated;
 use App\Events\StockTransferDispatched;
 use App\Events\StockTransferReceived;
@@ -13,6 +15,8 @@ use App\Listeners\SendPurchaseOrderCreatedNotification;
 use App\Listeners\SendPurchaseOrderReceivedNotification;
 use App\Listeners\SendRoleAssignedNotification;
 use App\Listeners\SendRolePermissionsUpdatedNotification;
+use App\Listeners\SendStockAdjustmentAppliedNotification;
+use App\Listeners\SendStockAdjustmentCreatedNotification;
 use App\Listeners\SendStockTransferCreatedNotification;
 use App\Listeners\SendStockTransferDispatchedNotification;
 use App\Listeners\SendStockTransferReceivedNotification;
@@ -59,6 +63,14 @@ class EventServiceProvider extends ServiceProvider
         StockTransferReceived::class => [
           SendStockTransferReceivedNotification::class
         ],
+
+        StockAdjustmentCreated::class => [
+            SendStockAdjustmentCreatedNotification::class
+        ],
+
+        StockAdjustmentApplied::class => [
+            SendStockAdjustmentAppliedNotification::class
+        ]
     ];
 
     /**

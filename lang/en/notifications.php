@@ -30,4 +30,9 @@ return [
     'stock-transfer-received-body' => ':receiver received transfer :transfer_number',
     'stock-transfer-variance-title' => 'A transfer variance awaits your decision',
     'stock-transfer-variance-body' => 'Transfer :transfer_number was received with less than dispatched (receiver: :receiver)',
+    'stock-adjustment-created-title' => 'Stock adjustment awaiting approval',
+    'stock-adjustment-created-body' => ':requester recorded adjustment :adjustment_number',
+
+    'stock-adjustment-applied-title' => 'Stock adjustment applied',
+    'stock-adjustment-applied-body' => ':applier applied adjustment :adjustment_number',
 ];

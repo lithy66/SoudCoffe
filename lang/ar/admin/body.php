@@ -223,6 +223,7 @@ return [
         'in_transit' => 'في الطريق',
         'received' => 'تم الاستلام',
         'cancelled' => 'ملغي',
+        'applied' => 'منفذ',
     ],
 
     'transaction_number' => 'رقم الحركة',
@@ -315,6 +316,40 @@ return [
     'receiver_same_as_dispatcher' => 'الشاحن لا يمكنه استلام نفس التحويل',
     'resolver_conflict' => 'من شحن أو استلم هذا التحويل لا يمكنه اتخاذ قرار في الفرق',
     'variance_already_resolved' => 'تم اتخاذ قرار في هذا الفرق مسبقاً',
+
+    'adjustment_details' => 'تفاصيل التسوية',
+    'adjustment_type' => 'نوع التسوية',
+    'adjustment_types' => [
+        'count' => 'جرد',
+        'damage' => 'تالف',
+        'expiry' => 'منتهي الصلاحية',
+        'correction' => 'تصحيح',
+    ],
+    'adj_warehouse' => 'المخزن',
+    'direction' => 'الاتجاه',
+    'directions' => [
+        'increase' => 'زيادة',
+        'decrease' => 'نقص',
+    ],
+    'batch' => 'الدفعة',
+    'adj_new_batch_hint' => 'دفعة جديدة بتتعمل تلقائياً وقت التنفيذ',
+    'adj_reason' => 'سبب التسوية',
+    'applied_by' => 'المنفِّذ',
+    'cancel_request' => 'إلغاء الطلب',
+    'approve_hint_adjustment' => 'الاعتماد لا يغيّر المخزون، التغيير بيحصل وقت التنفيذ.',
+    'adj_decrease_only' => 'هذا النوع من التسويات نقص فقط',
+    'adj_increase_no_batch' => 'الزيادة لا تحتاج دفعة، بتتعمل دفعة جديدة',
+    'adj_batch_required' => 'اختر الدفعة',
+    'adj_batch_invalid' => 'الدفعة غير صالحة لهذا المخزن أو هذه الخامة',
+    'adj_batch_insufficient' => 'الكمية أكبر من المتاح في الدفعة (:max)',
+    'adjustment_number' => 'رقم التسوية',
+    'available_only' => 'المتاح في المخزن المصدر :available فقط',
+
+    'adj_apply' => 'تنفيذ التسوية',
+    'adj_apply_hint' => 'التنفيذ هو اللي بيغيّر المخزون فعلاً (الدفعات والرصيد وسجل الحركات)، ومايتراجعش عنه. تأكد إن الكميات صح.',
+    'adj_applied_done' => 'تم تنفيذ التسوية وتحديث المخزون',
+    'adj_apply_batch_short' => 'تعذر التنفيذ: الدفعة :batch من :material المتاح فيها :max فقط',
+    'adj_apply_inventory_short' => 'تعذر التنفيذ: رصيد :material في المخزن أقل من الكمية المطلوبة',
 ];
       ################  End Admin  ################
 

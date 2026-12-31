@@ -59,16 +59,16 @@ class StockAdjustment extends Model
         return $this->hasMany(StockAdjustmentItem::class);
     }
 
-    public function isEditable(): Boolean
+    public function isEditable(): bool
     {
         return  $this->status === self::STATUS_PENDING;
     }
 
-    public function generateNumber()
+    public static function generateNumber()
     {
         $year = now()->year;
         $last = static::withTrashed()
-            ->where('adjustment_number', 'like', 'ADJ-$year-%')
+            ->where('adjustment_number', 'like', "ADJ-$year-%")
             ->orderByDesc('id')
             ->value('adjustment_number');
 

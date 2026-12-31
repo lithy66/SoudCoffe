@@ -29,4 +29,9 @@ return [
     'stock-transfer-received-body' => ':receiver استلم التحويل :transfer_number',
     'stock-transfer-variance-title' => 'فرق في تحويل بانتظار قرارك',
     'stock-transfer-variance-body' => 'التحويل :transfer_number فيه كمية مستلمة أقل من المشحونة (المستلم: :receiver)',
+    'stock-adjustment-created-title' => 'طلب تسوية مخزون بانتظار الاعتماد',
+    'stock-adjustment-created-body' => ':requester سجّل تسوية :adjustment_number',
+
+    'stock-adjustment-applied-title' => 'تم تنفيذ تسوية المخزون',
+    'stock-adjustment-applied-body' => ':applier نفّذ التسوية :adjustment_number',
 ];

@@ -25,6 +25,10 @@ class StockTransferService
      */
     public const SEPARATE_DUTIES = true;
 
+    /**
+     * المتاح للتحويل من مخزن لخامة: الأقل بين (رصيد المخزن - المحجوز) ومجموع الدفعات الصالحة (غير المنتهية).
+     * بيستخدمه فحص الطلب وقت الإنشاء والتعديل (من غير قفل، الشحن بيفحص تاني بقفل).
+     */
     public function availableQuantity(int $warehouseId, int $materialId): float
     {
         $inventory = StockInventory::where('warehouse_id', $warehouseId)->where('material_id', $materialId)->first();
@@ -150,7 +154,6 @@ class StockTransferService
 
     /**
      * @param array $lines [ item_id => ['received_quantity'=>, 'variance_reason'=>, 'variance_notes'=>] ]
-     * @return StockTransfer
      */
     public function receive(StockTransfer $transfer, array $lines, int $adminId): StockTransfer
     {
@@ -330,7 +333,14 @@ class StockTransferService
 
     /* ─────────────────────── مساعدات داخلية ─────────────────────── */
 
-    /** إضافة كمية مستلمة للوجهة: دفعة بنفس الصلاحية + حركة وارد + رصيد بمتوسط مرجّح */
+    /** إضافة كمية مستلمة للوجهة: دفعة بنفس الصلاحية + حركة وارد + رصيد بمتوسط مرجّح
+     * @param StockTransfer $transfer
+     * @param StockTransferItem $item
+     * @param StockBatch $source
+     * @param float $qty
+     * @param int $adminId
+     * @return StockBatch
+     */
     private function addToDestination(StockTransfer $transfer, StockTransferItem $item, StockBatch $source, float $qty, int $adminId): StockBatch
     {
         $number = $source->batch_number;
@@ -361,11 +371,11 @@ class StockTransferService
                 'batch_number'       => $number,
                 'supplier_id'        => $source->supplier_id,
                 'received_date'      => now()->toDateString(),
+                'expiry_date'        => $source->expiry_date?->toDateString(),
                 'initial_quantity'   => $qty,
                 'remaining_quantity' => $qty,
                 'unit_cost'          => $source->unit_cost,
                 'status'             => StockBatch::STATUS_ACTIVE,
-                'expiry_date'        => $source->expiry_date?->toDateString(),
             ]);
         }
 
@@ -410,7 +420,14 @@ class StockTransferService
         return $dest;
     }
 
-    /** نقص وقت الاستلام: حركة هالك على دفعة الوجهة + خصم من رصيدها */
+    /** نقص وقت الاستلام: حركة هالك على دفعة الوجهة + خصم من رصيدها
+     * @param StockTransfer $transfer
+     * @param StockTransferItem $item
+     * @param StockBatch $destBatch
+     * @param float $qty
+     * @param int $adminId
+     * @param string $notes
+     */
     private function writeOffAtDestination(StockTransfer $transfer, StockTransferItem $item, StockBatch $destBatch, float $qty, int $adminId, string $notes): void
     {
         $destBatch->remaining_quantity = round((float) $destBatch->remaining_quantity - $qty, 3);

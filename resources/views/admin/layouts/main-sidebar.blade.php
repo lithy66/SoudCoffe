@@ -198,6 +198,8 @@
                     </li>
                     @endhasanyrole
                     {{--                    ######################################################### Stock ################################################################--}}
+
+                    <li class="side-item side-item-category">{{__('admin/body.inve')}}</li>
                     @can('view-stock')
                         <li class="slide">
                             <a class="side-menu__item" data-toggle="slide" href="{{ url('/' . $page='#') }}"><i class="fa-solid fa-boxes-stacked custom-icon"></i>
@@ -206,35 +208,44 @@
                                 <li><a class="slide-item" href="{{ route('admin.stock') }}">{{__('admin/body.inve')}}</a></li>
                                 <li><a class="slide-item" href="{{ route('admin.stock.batches') }}">{{__('admin/sidebar.batches')}}</a></li>
                                 <li><a class="slide-item" href="{{ route('admin.stock.transactions') }}">{{__('admin/sidebar.transactions')}}</a></li>
-                                @endcan
-                                @canany(['approve-transfer', 'create-transfer'])
-                                <li><a class="slide-item" href="{{ route('admin.stockTransfer') }}">{{__('admin/sidebar.stock-transfers')}}</a></li>
-                                    @endcanany
                             </ul>
                         </li>
-
+                    @endcan
+{{--                    <li class="side-item side-item-category">{{__('admin/body.inve')}}</li>--}}
+{{--                    @canany(['approve-transfer', 'create-transfer'])--}}
+{{--                        <li class="slid">--}}
+{{--                            <a class="side-menu__item" data-toggle="slide" href="{{ url('/' . $page='#') }}"><i class="fa-solid fa-boxes-stacked custom-icon"></i>--}}
+{{--                                <span class="side-menu__label">{{__('admin/body.inve')}}</span><i class="angle fe fe-chevron-down"></i></a>--}}
+{{--                            <ul class="slide-menu">--}}
+{{--                                <li><a class="slide-item" href="{{ route('admin.stockTransfer') }}">{{__('admin/sidebar.stock-transfers')}}</a></li>--}}
+{{--                                <li><a class="slide-item" href="{{ route('admin.stockTransfer.add') }}">{{__('general.add').' '.__('admin/sidebar.stock-transfers')}}</a></li>--}}
+{{--                                @endcanany--}}
+{{--                                @canany(['create-adjustment','approve-adjustment'])--}}
+{{--                                    <li><a class="slide-item" href="{{ route('admin.stockAdjustment') }}">{{__('admin/sidebar.stock-adjustments')}}</a></li>--}}
+{{--                                @endcanany--}}
+{{--                            </ul>--}}
+{{--                        </li>--}}
 {{--                    ######################################################### End Storage ################################################################--}}
-					<li class="side-item side-item-category">COMPONENTS</li>
+                    @canany(['approve-transfer', 'create-transfer'])
+                    <li class="side-item side-item-category">{{__('admin/sidebar.stock-transfers')}}</li>
 					<li class="slide">
-						<a class="side-menu__item" data-toggle="slide" href="{{ url('/' . $page='#') }}"><svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24" ><path d="M0 0h24v24H0V0z" fill="none"/><path d="M15 11V4H4v8.17l.59-.58.58-.59H6z" opacity=".3"/><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-5 7c.55 0 1-.45 1-1V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10zM4.59 11.59l-.59.58V4h11v7H5.17l-.58.59z"/></svg><span class="side-menu__label">Mail</span><i class="angle fe fe-chevron-down"></i></a>
+                        <a class="side-menu__item" data-toggle="slide" href="{{ url('/' . $page='#') }}"><i class="fa-solid fa-truck-ramp-box custom-icon"></i>
+                            <span class="side-menu__label">{{__('admin/sidebar.stock-transfers')}}</span><i class="angle fe fe-chevron-down"></i></a>
 						<ul class="slide-menu">
-							<li><a class="slide-item" href="{{ url('/' . $page='mail') }}">Mail</a></li>
-							<li><a class="slide-item" href="{{ url('/' . $page='mail-compose') }}">Mail Compose</a></li>
-							<li><a class="slide-item" href="{{ url('/' . $page='mail-read') }}">Read-mail</a></li>
-							<li><a class="slide-item" href="{{ url('/' . $page='mail-settings') }}">mail-settings</a></li>
-							<li><a class="slide-item" href="{{ url('/' . $page='chat') }}">Chat</a></li>
+                            <li><a class="slide-item" href="{{ route('admin.stockTransfer') }}">{{__('admin/body.view all')}}</a></li>
+                            <li><a class="slide-item" href="{{ route('admin.stockTransfer.add') }}">{{__('general.add').' '.__('admin/sidebar.stock-transfers')}}</a></li>
 						</ul>
 					</li>
+                    @endcanany
+                    @canany(['create-adjustment','approve-adjustment'])
 					<li class="slide">
-						<a class="side-menu__item" data-toggle="slide" href="{{ url('/' . $page='#') }}"><svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M13 4H6v16h12V9h-5V4zm3 14H8v-2h8v2zm0-6v2H8v-2h8z" opacity=".3"/><path d="M8 16h8v2H8zm0-4h8v2H8zm6-10H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg><span class="side-menu__label">Forms</span><i class="angle fe fe-chevron-down"></i></a>
+                        <a class="side-menu__item" data-toggle="slide" href="{{ url('/' . $page='#') }}"><i class="fa-solid fa-sliders custom-icon"></i>
+                            <span class="side-menu__label">{{__('admin/sidebar.stock-adjustments')}}</span><i class="angle fe fe-chevron-down"></i></a>
 						<ul class="slide-menu">
-							<li><a class="slide-item" href="{{ url('/' . $page='form-elements') }}">Form Elements</a></li>
-							<li><a class="slide-item" href="{{ url('/' . $page='form-advanced') }}">Advanced Forms</a></li>
-							<li><a class="slide-item" href="{{ url('/' . $page='form-layouts') }}">Form Layouts</a></li>
-							<li><a class="slide-item" href="{{ url('/' . $page='form-validation') }}">Form Validation</a></li>
-							<li><a class="slide-item" href="{{ url('/' . $page='form-wizards') }}">Form Wizards</a></li>
-							<li><a class="slide-item" href="{{ url('/' . $page='form-editor') }}">WYSIWYG Editor</a></li>
+                            <li><a class="slide-item" href="{{ route('admin.stockAdjustment') }}">{{__('admin/body.view all')}}</a></li>
+                            <li><a class="slide-item" href="{{ route('admin.stockAdjustment.add') }}">{{__('general.add').' '.__('admin/sidebar.stock-adjustments')}}</a></li>
 						</ul>
+                    @endcanany
 					</li>
 					<li class="slide">
 						<a class="side-menu__item" data-toggle="slide" href="{{ url('/' . $page='#') }}"><svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24" ><path d="M0 0h24v24H0V0z" fill="none"/><path d="M5 5h15v3H5zm12 5h3v9h-3zm-7 0h5v9h-5zm-5 0h3v9H5z" opacity=".3"/><path d="M20 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM8 19H5v-9h3v9zm7 0h-5v-9h5v9zm5 0h-3v-9h3v9zm0-11H5V5h15v3z"/></svg><span class="side-menu__label">Tables</span><i class="angle fe fe-chevron-down"></i></a>

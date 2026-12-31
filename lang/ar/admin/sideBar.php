@@ -95,6 +95,7 @@ return [
     'purchase order' => 'اوامر الشراء',
     'transactions'       => 'حركات المخزن',
     'stock-transfers' => 'تحويلات المخزون',
+    'stock-adjustments' => 'تسويات المخزون',
 
     'channels' => 'المحطات',
 ];

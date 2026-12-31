@@ -18,9 +18,9 @@ class StockTransferRepository implements StockTransferInterface
 {
     public function index()
     {
-        $data['header_title'] = __('admin/sidebar.stock-transfers');
-        $data['transfers'] = StockTransfer::with(['fromWarehouse', 'toWarehouse', 'toBranch', 'requester'])
-        ->latest()->get();
+        $data['header_title'] = __('admin/sideBar.stock-transfers');
+        $data['transfers']    = StockTransfer::with(['fromWarehouse', 'toWarehouse', 'toBranch', 'requester'])
+            ->latest()->get();
 
         return view('admin.stockTransfer.index', $data);
     }
@@ -28,7 +28,7 @@ class StockTransferRepository implements StockTransferInterface
     public function create()
     {
         $data = $this->formData(null);
-        $data['header_title'] = __('general.add').' '.__('admin/sidebar.stock-transfers');
+        $data['header_title'] = __('general.add') . ' ' . __('admin/sideBar.stock-transfers');
 
         return view('admin.stockTransfer.add', $data);
     }
@@ -66,7 +66,7 @@ class StockTransferRepository implements StockTransferInterface
         }
 
         $data = $this->formData($stockTransfer->load('items'));
-        $data['header_title']  = __('general.edit').' '.__('admin/sidebar.stock-transfers') . ' ' . $stockTransfer->transfer_number;
+        $data['header_title']  = __('general.edit') . ' ' . $stockTransfer->transfer_number;
         $data['stockTransfer'] = $stockTransfer;
 
         return view('admin.stockTransfer.edit', $data);
@@ -108,7 +108,7 @@ class StockTransferRepository implements StockTransferInterface
 
         if ($request->input('status') === StockTransfer::STATUS_APPROVED) {
             if ($transfer->status !== StockTransfer::STATUS_PENDING) {
-                return back()->with('error', __('messages.status_not_allowed'));
+                return back()->with('error', __('admin/body.status_not_allowed'));
             }
             if ($transfer->items_count < 1) {
                 return back()->with('error', __('admin/body.no_items'));
@@ -121,7 +121,7 @@ class StockTransferRepository implements StockTransferInterface
             ]);
         } else {
             if (!in_array($transfer->status, [StockTransfer::STATUS_PENDING, StockTransfer::STATUS_APPROVED], true)) {
-                return back()->with('error', __('messages.status_not_allowed'));
+                return back()->with('error', __('admin/body.status_not_allowed'));
             }
 
             $transfer->update(['status' => StockTransfer::STATUS_CANCELLED]);
@@ -147,10 +147,11 @@ class StockTransferRepository implements StockTransferInterface
 
         ########  ِAddition Function
 
-    private function formData(?StockTransfer $transfer): array
+    private function formData($transfer): array
     {
         return [
             'warehouses'            => Warehouse::active(),
+            // الوجهة: مخازن رئيسية/أونلاين، أو فرع (النظام بيستلم على مخزن الفرع)
             'destinationWarehouses' => Warehouse::active()->filter(fn ($w) => $w->type !== 'branch'),
             'branches'              => Branch::active(),
             'materials'             => Material::active(),
@@ -161,7 +162,7 @@ class StockTransferRepository implements StockTransferInterface
         ];
     }
 
-    private function rows(?StockTransfer $transfer): array
+    private function rows($transfer): array
     {
         if (old('items')) {
 

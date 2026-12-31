@@ -19,4 +19,19 @@ class StockAdjustmentItem extends Model
         'unit_cost'   => 'decimal:2',
         'expiry_date' => 'date',
     ];
+
+    public function adjustment()
+    {
+        return $this->belongsTo(StockAdjustment::class, 'stock_adjustment_id');
+    }
+
+    public function material()
+    {
+        return $this->belongsTo(Material::class);
+    }
+
+    public function batch()
+    {
+        return $this->belongsTo(StockBatch::class, 'batch_id');
+    }
 }

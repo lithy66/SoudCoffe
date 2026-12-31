@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\PurchaseOrderController;
 use App\Http\Controllers\Admin\PurchaseOrderReceiveController;
 use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\StockAdjustmentController;
 use App\Http\Controllers\Admin\StockBatchController;
 use App\Http\Controllers\Admin\StockInventoryController;
 use App\Http\Controllers\Admin\StockTransactionController;
@@ -237,6 +238,19 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('localeSessionRedire
             Route::post('/resolve', [StockTransferFlowController::class, 'resolve'])->name('.resolve')->middleware('permission:approve-transfer,admin');
         });
         /* ############################### End Stock Transfer ######################################## */
+        /* ############################### Start Stock Adjustment ######################################## */
+        Route::group(['prefix' => 'stock-adjustment', 'as' => 'stockAdjustment'], function () {
+            Route::get('/', [StockAdjustmentController::class, 'index'])->name('')->middleware('permission:create-adjustment|approve-adjustment,admin');
+            Route::get('/show/{stockAdjustment}', [StockAdjustmentController::class, 'show'])->name('.show')->middleware('permission:create-adjustment|approve-adjustment,admin');
+            Route::get('/add', [StockAdjustmentController::class, 'create'])->name('.add')->middleware('permission:create-adjustment,admin');
+            Route::post('/store', [StockAdjustmentController::class, 'store'])->name('.store')->middleware('permission:create-adjustment,admin');
+            Route::get('/edit/{stockAdjustment}', [StockAdjustmentController::class, 'edit'])->name('.edit')->middleware('permission:create-adjustment,admin');
+            Route::post('/update', [StockAdjustmentController::class, 'update'])->name('.update')->middleware('permission:create-adjustment,admin');
+            Route::post('/delete', [StockAdjustmentController::class, 'destroy'])->name('.delete')->middleware('permission:approve-adjustment,admin');
+            Route::post('/status', [StockAdjustmentController::class, 'updateStatus'])->name('.status')->middleware('permission:approve-adjustment,admin');
+            Route::post('/apply', [StockAdjustmentController::class, 'apply'])->name('.apply')->middleware('permission:create-adjustment,admin');
+        });
+        /* ############################### End Stock Adjustment ######################################## */
         /* ############################### Start Stock Inventory ######################################## */
         Route::group(['prefix' => 'stock', 'as' => 'stock' ], function (){
             Route::get('/', [StockInventoryController::class, 'index'])->name('')->middleware('permission:view-stock,admin');
